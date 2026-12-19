@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  ESSAY TEMPLATE. Copy this file to writing/<slug>.html, then replace every {{PLACEHOLDER}}.
+  Rules: see ../AGENTS.md. Run `node writing/check.mjs` from the portfolio folder before you finish.
+  Keep: the <style> block, the back link, the footer. Change: only the text inside <article>.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}} · Harsha Balakrishnan</title>
+<meta name="description" content="{{ONE_SENTENCE_SUMMARY}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{ONE_SENTENCE_SUMMARY}}">
+<meta property="og:type" content="article">
+<style>
+:root{--bg:oklch(0.13 0.012 265);--bg-2:oklch(0.17 0.012 265);--hair:oklch(0.97 0.004 265 / 0.1);--ink:oklch(0.97 0.004 265);--ink-2:oklch(0.76 0.012 265);--ink-3:oklch(0.58 0.012 265);--light:oklch(0.82 0.14 70);--ease-out:cubic-bezier(0.23,1,0.32,1)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding:clamp(48px,10vh,120px) 24px 96px}
+main{max-width:680px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--ink-3);font-size:15px;transition:color .2s ease}
+.back:hover{color:var(--ink)}
+.back svg{width:16px;height:16px;fill:currentColor}
+header{margin:48px 0 56px}
+.meta{font-size:13px;color:var(--ink-3);letter-spacing:.01em}
+h1{font-size:clamp(40px,6vw,64px);font-weight:500;letter-spacing:-0.035em;line-height:1.04;margin:16px 0 20px;text-wrap:balance}
+.dek{font-size:clamp(19px,1.8vw,22px);line-height:1.5;color:var(--ink-2)}
+article{font-size:19px;line-height:1.65;color:var(--ink-2)}
+article>*+*{margin-top:1.1em}
+article h2{font-size:26px;font-weight:500;letter-spacing:-0.02em;line-height:1.2;color:var(--ink);margin-top:2.2em}
+article h3{font-size:20px;font-weight:500;color:var(--ink);margin-top:1.8em}
+article strong{font-weight:500;color:var(--ink)}
+article a{color:var(--ink);border-bottom:1px solid var(--hair);transition:border-color .2s ease}
+article a:hover{border-color:var(--ink-2)}
+article blockquote{border-left:2px solid var(--light);padding-left:20px;color:var(--ink)}
+article ul,article ol{padding-left:1.2em}
+article li+li{margin-top:.4em}
+article code{font:15px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg-2);padding:2px 6px;border-radius:6px}
+article pre{background:var(--bg-2);padding:16px 20px;border-radius:12px;overflow:auto}
+article pre code{background:none;padding:0}
+article figure img,article figure svg{display:block;width:100%;height:auto;border-radius:12px;background:var(--bg-2)}
+article figcaption{font-size:14px;color:var(--ink-3);margin-top:10px}
+article hr{border:0;border-top:1px solid var(--hair);margin:2.4em 0}
+footer{margin-top:88px;padding-top:28px;border-top:1px solid var(--hair);color:var(--ink-3);font-size:15px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--ink-2);border-bottom:1px solid var(--hair)}
+@media(prefers-reduced-motion:no-preference){main>*{animation:up .7s var(--ease-out) both}main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../writing.html"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>All writing</a>
+  <header>
+    <p class="meta"><time datetime="{{YYYY-MM-DD}}">{{DATE_AS_WORDS e.g. 19 December 2026}}</time> · {{N}} min read</p>
+    <h1>{{TITLE}}</h1>
+    <p class="dek">{{ONE_SENTENCE_SUMMARY}}</p>
+  </header>
+  <article>
+    <p>{{FIRST_PARAGRAPH}}</p>
+    <h2>{{SECTION_HEADING}}</h2>
+    <p>{{PARAGRAPH}}</p>
+    <blockquote>{{OPTIONAL_PULL_QUOTE. Delete if unused. At most one per essay.}}</blockquote>
+  </article>
+  <footer><span>Thoughts on this? <a href="mailto:harshabalakrishnan@proton.me">Email me</a>.</span><a href="../index.html">Harsha Balakrishnan</a></footer>
+</main>
+</body>
+</html>
