@@ -27,6 +27,7 @@
 :root{
   /* one fluid unit: 1px up to a 1440x900 laptop, then it grows with the smaller side, so big displays keep the same proportions */
   --px:clamp(1px,min(100vw / 1440,100svh / 900),1.9px);
+  --pg:calc(1080*var(--px));/* width of the text column, the same in every section */
   color-scheme:dark;
   /* ink ramp, tinted toward night sky */
   --bg:oklch(0.13 0.012 265);
@@ -231,8 +232,6 @@ html.bang .hero .copy>*,html.bang .limb,html.bang .sky{animation-play-state:paus
 .card.on{opacity:1;transform:none;filter:none;pointer-events:auto;transition-duration:400ms,500ms,460ms;transition-delay:80ms}
 .cards.fall .card{align-self:start;filter:none;transition-duration:160ms}
 .cards.fall .card.on{transition-duration:260ms;transition-delay:40ms}
-.card>:is(.lks,.body,.proof,.today){transition:opacity 420ms ease}
-.cards.fall .card>:is(.lks,.body,.proof,.today){opacity:0;pointer-events:none;transition-duration:0ms}
 .card .shift{display:flex;align-items:center;gap:8px;font-size:var(--fs-ui);color:var(--ink)}
 .card .shift .yr{color:var(--ink-3)}
 .card .role{color:var(--ink-2);font-size:var(--fs-ui);margin-top:8px}
@@ -328,34 +327,49 @@ html.bang .hero .copy>*,html.bang .limb,html.bang .sky{animation-play-state:paus
 .loop p.sub2{font-size:var(--fs-body);color:var(--ink-3);margin:calc(20*var(--px)) auto 0;max-width:32em}
 
 /* lineage: the moment is the curiosity row, the one thread through every column */
-.lineage{position:relative;padding-bottom:var(--gap-b)}
-.lineage>.wrap{position:relative;z-index:1}
+.lineage{position:relative;padding-bottom:var(--gap-b);min-height:calc(100svh - var(--nav));display:grid;align-content:center}
+.lineage>.wrap{position:relative;z-index:1;width:100%}
 /* seven points of light, one per place, leave the lens and land as the dots of the first row */
 .split{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .split circle{fill:var(--light)}
 .lin .hd span{transition:color 400ms ease}
 .lin .hd span.lit{color:var(--ink)}
 @media(max-width:1100px){.split{display:none}}
-@media(min-width:1101px){.lineage .head p{max-width:25em}.lineage .lin{margin-top:calc(72*var(--px))}}
-.lin{margin-top:calc(48*var(--px));border-top:1px solid var(--hair)}
-.lin .hd,.lin .row{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(7,minmax(calc(40*var(--px)),.4fr));align-items:center;gap:8px}
+@media(min-width:901px){:is(.lineage,#cases) .head h2{font-size:min(6vw,8svh,calc(72*var(--px)))}:is(.lineage,#cases) .head h2 br{display:none}}
+.lin{margin-top:calc(32*var(--px));border-bottom:1px solid var(--hair)}
+.lin .hd,.lin .row{display:grid;grid-template-columns:calc(112*var(--px)) minmax(0,2.1fr) repeat(7,minmax(calc(40*var(--px)),.4fr));align-items:center;gap:8px}
+.lin .hd span:first-child{grid-column:span 2;text-align:left}
+/* who each pair of skills serves. A line separates the groups, not the rows */
+.lin .grp{font-size:var(--fs-ui);color:var(--ink-3)}
+.lin .row.g{border-top:1px solid var(--hair)}
 .lin .hd{padding:calc(16*var(--px)) 0;font-size:calc(12*var(--px));color:var(--ink-3);font-weight:var(--w-medium);position:sticky;top:var(--nav);background:var(--bg);z-index:3;border-bottom:1px solid var(--hair)}
 .lin .hd span{text-align:center}
-.lin .row{position:relative;padding:calc(20*var(--px)) 0;border-bottom:1px solid var(--hair)}
+.lin .row{position:relative;padding:calc(4*var(--px)) 0}
+/* the rows share the height that is left, so the whole chart is one screen */
+@media(min-width:761px){.lin .row{min-height:clamp(calc(52*var(--px)),calc((100svh - 400*var(--px))/7),calc(92*var(--px)))}.lin .row.cur b{font-size:calc(24*var(--px))}.lin .dot:not(.re){width:calc(12*var(--px));height:calc(12*var(--px))}}
 .lin .arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .lin .arcs path{fill:none;stroke:var(--ink-3);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1}
 .lin .row.cur .arcs path{stroke:var(--light);stroke-width:1.25}
 .lin .row.cur b{color:var(--light)}
-.lin .row b{display:block;font-size:calc(19*var(--px));letter-spacing:-0.02em}
-.lin .row small{display:block;font-size:var(--fs-ui);color:var(--ink-3);margin-top:2px}
+.lin .row b{display:block;font-size:calc(19*var(--px));line-height:1.25;letter-spacing:-0.02em}
+.lin .row small{display:block;font-size:var(--fs-ui);line-height:1.3;color:var(--ink-2);margin-top:2px}
 .lin .dot{position:relative;z-index:1;justify-self:center;width:calc(10*var(--px));height:calc(10*var(--px));border-radius:50%;background:var(--ink-2);opacity:0;transform:scale(.4);transition:opacity 300ms ease,transform 400ms var(--ease-out)}
 .lin .dot.cur{background:var(--light)}
 .lin .dot.on{opacity:1;transform:none}
+/* solid: where a skill was learned. Hollow: where it was used again */
+@media(min-width:761px){.lin .dot:not(.cur,.re){background:var(--ink)}.lin .dot.re{background:var(--bg);border:1.5px solid var(--ink-3)}}
+@media(max-width:760px){.lin .dot.re{border-style:dashed}}
 .lin .no{justify-self:center;width:4px;height:4px;border-radius:50%;background:var(--bg-4)}
-.lin-note{display:flex;align-items:center;gap:8px;margin-top:calc(20*var(--px));font-size:var(--fs-cap);color:var(--ink-3)}
+.lin-note{display:flex;align-items:center;gap:8px;margin-top:calc(16*var(--px));font-size:var(--fs-cap);color:var(--ink-3)}
+.lin-note i{flex:none;width:calc(10*var(--px));height:calc(10*var(--px));border-radius:50%;background:var(--ink)}
+.lin-note i.re{background:none;border:1.5px solid var(--ink-3);margin-left:calc(12*var(--px))}
 @media(max-width:760px){
+  .lin-note i{background:none;border:1.5px solid var(--ink-3)}
+  .lin-note i.re{border-style:dashed}
   .lin .hd{display:none}
-  .lin .row{display:flex;flex-wrap:wrap;gap:8px}
+  .lin .row{display:flex;flex-wrap:wrap;gap:6px;padding:calc(10*var(--px)) 0}
+  .lin .grp{flex:1 0 100%}
+  .lin .grp:empty{display:none}
   .lin .row>div{flex:1 0 100%;margin-bottom:4px}
   .lin .no{display:none}
   .lin .dot{width:auto;height:auto;background:none;font-size:calc(12*var(--px));font-weight:var(--w-medium);color:var(--ink-2);padding:4px calc(10*var(--px));border-radius:999px;border:1px solid var(--hair)}
@@ -414,7 +428,6 @@ html.bang .hero .copy>*,html.bang .limb,html.bang .sky{animation-play-state:paus
 .flow .out span{display:block;color:var(--paper-ink-2);font-size:var(--fs-ui);line-height:1.45;margin-top:4px}
 .case .learn{display:flex;gap:calc(12*var(--px));align-items:baseline;margin-top:calc(36*var(--px));padding-top:calc(20*var(--px));border-top:1px solid var(--paper-hair);font-size:var(--fs-lead);letter-spacing:var(--tr-lead);max-width:44em}
 .case .learn .fl{background:var(--light-dk);transform:translateY(-3px)}
-.case .note{font-size:var(--fs-cap);color:var(--paper-ink-2);margin-top:calc(20*var(--px))}
 @media(max-width:1080px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.flow{grid-template-columns:1fr;gap:calc(28*var(--px))}}
 @media(max-width:820px){.case .cols{grid-template-columns:1fr}}
@@ -430,6 +443,9 @@ html.bang .hero .copy>*,html.bang .limb,html.bang .sky{animation-play-state:paus
 .vcol.open .vttl{position:static;font-size:clamp(calc(38*var(--px)),min(4.9vw,8.6svh),calc(68*var(--px)));line-height:1.04;letter-spacing:var(--tr-display)}
 .vlead{font-size:clamp(calc(17*var(--px)),1.45vw,calc(21*var(--px)));line-height:1.5;letter-spacing:var(--tr-lead);color:var(--ink-2);margin-top:calc(20*var(--px));max-width:27em}
 .vlead cite{font-style:italic}
+/* the light reads along, so the opening visibly plays */
+.vlead .w{color:var(--ink-3);transition:color 400ms ease}
+.vlead .w.lit{color:var(--ink)}
 .vcap{position:relative;max-width:22em}
 .vcol.open .vcap{max-width:none;width:fit-content}
 .vcap .vk{font-size:var(--fs-ui);color:var(--ink-3)}
@@ -450,8 +466,9 @@ html.bang .hero .copy>*,html.bang .limb,html.bang .sky{animation-play-state:paus
 .vctl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(hover:hover){.vctl:hover{color:var(--ink);background:var(--bg-3)}}
 .mrow{grid-column:1;grid-row:2;position:relative;z-index:2;display:flex;align-items:center;gap:calc(16*var(--px));flex-wrap:wrap}
-#mhint{font-size:var(--fs-ui);color:var(--ink-3);opacity:0;transition:opacity 500ms ease;margin-bottom:calc(8*var(--px))}#mhint.on{opacity:1}
+:is(#mhint,#vhint){font-size:var(--fs-ui);color:var(--ink-3);opacity:0;transition:opacity 500ms ease;margin-bottom:calc(8*var(--px))}:is(#mhint,#vhint).on{opacity:1}
 @media(max-width:860px){.mrow{grid-row:3;margin-top:calc(8*var(--px))}.stage .rail{display:none}}
+.vstage .mrow{grid-row:2;margin-top:0}
 .head cite{font-style:italic}
 @media(max-width:860px){.vcol{justify-content:flex-start;padding-top:calc(28*var(--px))}.vttl{top:calc(24*var(--px));font-size:calc(17*var(--px))}.vcol:not(.open) .vcap{padding-top:calc(56*var(--px))}.vcol:not(.open) .vcap.full{padding-top:0;margin-block:calc(56*var(--px)) 0}.vstage.read #vcan{opacity:.22}.vlead{line-height:1.45;margin-top:calc(14*var(--px))}.vstage,.stage{padding-bottom:calc(84*var(--px))!important}}
 
@@ -461,19 +478,25 @@ html.bang .hero .copy>*,html.bang .limb,html.bang .sky{animation-play-state:paus
 @media(min-width:901px){
   #builds .head h2{font-size:min(5.2vw,calc(64*var(--px)))}
   #builds .head h2 br{display:none}
-  #builds .head p{max-width:none;margin-top:calc(24*var(--px))}
-  #builds .tl{margin-top:calc(36*var(--px))}
-  #builds .fbar{margin-top:calc(32*var(--px))}
-  #builds .rail2{padding-top:calc(20*var(--px))}
+  /* one screen: on a short window the whole page steps down a little, so the next page never shows below it */
+  #builds{--px:clamp(.82px,min(100vw / 1440,100svh / 900),1.9px);--fs-cap:calc(13*var(--px));--fs-ui:calc(15*var(--px));--fs-body:calc(17*var(--px));--fs-lead:clamp(calc(19*var(--px)),1.8vw,calc(22*var(--px)));
+    min-height:calc(100svh - var(--nav));display:flex;flex-direction:column;justify-content:center;padding-block:calc(20*var(--px))}
+  #builds>.wrap{max-width:var(--pg);width:100%}
+  #builds .head{padding-top:calc(20*var(--px))}
+  #builds .head p{max-width:none;margin-top:calc(16*var(--px))}
+  #builds .tl{margin-top:calc(26*var(--px))}
+  #builds .fbar{margin-top:calc(22*var(--px))}
+  #builds .rail2{padding-top:calc(16*var(--px))}
 }
-.writing .wall{margin-top:calc(32*var(--px))}
+@media(min-width:901px) and (min-aspect-ratio:19/10){#builds{--px:clamp(.82px,min(100vw / 1440,100svh / 945),1.9px)}}
+.writing .wall{margin-top:calc(20*var(--px))}
 .fbar{display:flex;align-items:center;gap:calc(16*var(--px));flex-wrap:wrap;margin-top:calc(64*var(--px))}
 .fbar .seg{margin:0;background:var(--bg-2)}
 .fbar .seg .knob{background:var(--bg-4);box-shadow:none}
 .fbar .seg button{color:var(--ink-3)}
 .fbar .seg button[aria-pressed=true]{color:var(--ink)}
 .fbar small{flex:1 1 calc(180*var(--px));color:var(--ink-3);font-size:var(--fs-cap);display:inline-flex;align-items:center;gap:8px}
-.rail2{display:grid;grid-auto-flow:column;grid-auto-columns:min(calc(320*var(--px)),78vw);gap:calc(16*var(--px));overflow-x:auto;scroll-snap-type:x mandatory;--g:max(calc(24*var(--px)),4vw,calc((100% - calc(1080*var(--px)))/2 + 4vw));--f:min(var(--g),calc(300*var(--px)));--m:linear-gradient(90deg,transparent calc(var(--g) - .92*var(--f)),oklch(0 0 0 / .16) calc(var(--g) - .66*var(--f)),oklch(0 0 0 / .5) calc(var(--g) - .34*var(--f)),#000 var(--g),#000 calc(100% - var(--g)),oklch(0 0 0 / .5) calc(100% - var(--g) + .34*var(--f)),oklch(0 0 0 / .16) calc(100% - var(--g) + .66*var(--f)),transparent calc(100% - var(--g) + .92*var(--f)));-webkit-mask:var(--m);mask:var(--m);scroll-padding-inline:var(--g);padding:calc(28*var(--px)) var(--g) 8px;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail2{display:grid;grid-auto-flow:column;grid-auto-columns:min(calc(320*var(--px)),78vw);gap:calc(16*var(--px));overflow-x:auto;scroll-snap-type:x mandatory;--g:max(calc(24*var(--px)),4vw,calc((100% - var(--pg))/2 + 4vw));--f:min(var(--g),calc(300*var(--px)));--m:linear-gradient(90deg,transparent calc(var(--g) - .92*var(--f)),oklch(0 0 0 / .16) calc(var(--g) - .66*var(--f)),oklch(0 0 0 / .5) calc(var(--g) - .34*var(--f)),#000 var(--g),#000 calc(100% - var(--g)),oklch(0 0 0 / .5) calc(100% - var(--g) + .34*var(--f)),oklch(0 0 0 / .16) calc(100% - var(--g) + .66*var(--f)),transparent calc(100% - var(--g) + .92*var(--f)));-webkit-mask:var(--m);mask:var(--m);scroll-padding-inline:var(--g);padding:calc(28*var(--px)) var(--g) 8px;scrollbar-width:none;overscroll-behavior-x:contain}
 .rail2::-webkit-scrollbar{display:none}
 /* whole cards fill the text column; the ones waiting on either side melt into the page and sharpen as they arrive */
 @media(min-width:901px){.rail2{grid-auto-columns:calc((100% - 16*var(--px))/2)}.app.off{filter:blur(3px)}}
@@ -556,7 +579,7 @@ html.lock{overflow:hidden}
 .app .pub{color:var(--ink)}
 .app .go{font-size:var(--fs-cap)}
 .app .go .ic{width:calc(14*var(--px));height:calc(14*var(--px))}
-#builds{padding-bottom:var(--gap-b)}
+@media(max-width:900px){#builds{padding-bottom:var(--gap-b)}}
 .paddles{display:flex;flex:none;gap:calc(12*var(--px))}
 .paddles button{width:calc(44*var(--px));height:calc(44*var(--px));border-radius:50%;border:0;background:var(--bg-3);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background var(--t-hover) ease,opacity var(--t-hover) ease,transform var(--t-press) var(--ease-out)}
 .paddles button:active{transform:scale(.97)}
@@ -616,15 +639,22 @@ html.lock{overflow:hidden}
 .myc .nd.now{fill:var(--light);stroke:none}
 
 /* writing */
-.writing{padding-bottom:var(--gap-b);border-top:1px solid var(--hair)}
-.posts{list-style:none;margin:calc(48*var(--px)) 0 0;padding:0;border-top:1px solid var(--hair)}
-.posts li{display:grid;grid-template-columns:calc(140*var(--px)) minmax(0,1fr);gap:4px calc(32*var(--px));padding:calc(24*var(--px)) 0;border-bottom:1px solid var(--hair)}
-.posts .when{grid-row:span 2;font-size:var(--fs-cap);color:var(--ink-3);padding-top:4px}
-.posts b{font-size:calc(21*var(--px));letter-spacing:-0.02em}
-.posts p{color:var(--ink-2);font-size:var(--fs-ui)}
+.writing{padding-bottom:calc(var(--gap-b)*.7)}
+/* the page fills the window: the essays share the height, and "All writing" sits at the bottom */
+.writing{min-height:calc(100svh - var(--nav));display:flex;flex-direction:column}
+.writing>.wrap{flex:1;width:100%;display:flex;flex-direction:column}
+.writing .posts{flex:1;display:flex;flex-direction:column}
+.writing .posts li{flex:1 0 auto;align-content:center}
+.posts{list-style:none;margin:calc(40*var(--px)) 0 0;padding:0}
+.posts li{display:grid;grid-template-columns:calc(140*var(--px)) minmax(0,1fr);gap:4px calc(32*var(--px));padding:min(calc(24*var(--px)),2.5svh) 0;position:relative}
+.posts li::before,.posts li:last-child::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--hair);transform-origin:0 0;transform:scaleX(var(--k,1))}
+.posts li:last-child::after{top:auto;bottom:0}
+.posts .when{grid-row:span 2;font-size:var(--fs-cap);color:var(--ink-3);padding-top:calc(12*var(--px))}
+.posts b{font-size:clamp(calc(22*var(--px)),2.3vw,calc(32*var(--px)));line-height:1.2;letter-spacing:-0.03em}
+.posts p{color:var(--ink-2);font-size:var(--fs-body);margin-top:calc(4*var(--px))}
 .posts b a{border-bottom:1px solid var(--hair);transition:border-color var(--t-hover) ease}
 @media(hover:hover){.posts b a:hover{border-color:var(--ink-2)}}
-@media(max-width:640px){.posts li{grid-template-columns:1fr}.posts .when{grid-row:auto}}
+@media(max-width:640px){.posts li{grid-template-columns:1fr}.posts .when{grid-row:auto;padding-top:0}}
 
 /* close: the moment is the line itself */
 .close{position:relative;text-align:center;padding:var(--gap-l) 0 var(--gap-b);border-top:1px solid var(--hair)}
@@ -642,14 +672,15 @@ html.lock{overflow:hidden}
 @media(hover:hover) and (pointer:fine){.close .ico:hover{color:var(--ink);background:oklch(0.97 0.004 265 / .08);transform:translateY(-2px)}}
 @media(max-width:600px){.close h2{font-size:clamp(34px,10.4vw,48px)}}
 /* Infinite frontier: the easter egg */
-.egg{all:unset;cursor:pointer;display:inline-block;position:relative;width:.14em;height:.14em;vertical-align:.12em;margin-left:.04em;border-radius:50%}
+.egg{all:unset;display:inline-block;position:relative;width:.14em;height:.14em;vertical-align:.12em;margin-left:.04em;border-radius:50%}
 .egg .fl{display:block;width:100%;height:100%;margin:0;vertical-align:0;transition:transform 400ms cubic-bezier(.34,1.56,.64,1)}
-.egg::before{content:"";position:absolute;inset:-.22em;border-radius:50%}
-@media(hover:hover){.egg:hover .fl{transform:scale(1.5)}}
 .egg svg{position:absolute;left:50%;top:50%;width:1em;height:1em;margin:-.5em 0 0 -.5em;overflow:visible;pointer-events:none}
-.egg.door::before{inset:-.62em -.2em -.1em;border-radius:6px}
-.egg .glow{animation:breathe 4.5s ease-in-out infinite}
-@keyframes breathe{50%{opacity:.45}}
+/* ship, book and door are one solid white shape, like the type and the button. Amber is only ever the light it carries */
+.egg{--ln:1.2}.egg .ln{fill:var(--ink);stroke:var(--bg);stroke-width:var(--ln);stroke-linejoin:round}.egg .tx{fill:none;stroke:var(--bg);stroke-opacity:.4;stroke-width:var(--ln);stroke-linecap:round}.egg .lt{fill:var(--light)}.egg .kn{fill:var(--bg)}
+.egg.door{cursor:pointer}.egg.door::after{content:"";position:absolute;z-index:1;left:50%;top:calc(50% - .17em);width:max(.6em,44px);height:max(.95em,44px);transform:translate(-50%,-50%);border-radius:8px}.egg.door:focus-visible::after{outline:2px solid var(--ink)}
+/* the doorway grows until it is the whole window, then the game takes over */
+#gate{position:fixed;inset:0;z-index:99;background:linear-gradient(to top,var(--light),color-mix(in oklab,var(--light) 45%,var(--bg)))}
+@media(max-width:600px){.egg{--ln:1.8}}
 .egg:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 .ifg{position:fixed;inset:0;z-index:100;background:#03040a;color:var(--ink);opacity:0;transition:opacity 500ms ease;touch-action:none;user-select:none;-webkit-user-select:none}
 .ifg.on{opacity:1}
@@ -686,7 +717,17 @@ html.lock{overflow:hidden}
 .ifg .tip{position:absolute;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));text-align:center;font-size:var(--fs-cap);color:var(--ink-3);opacity:0;transition:opacity 600ms ease}
 .ifg .tip.on{opacity:1}
 
-#warp{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+/* the ray from the case study into the lotus */
+#fall,#write,#carry{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;overflow:visible}
+#fall path,#write .ry{fill:none;stroke:var(--light);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#write line{stroke:var(--ink);stroke-width:1}
+.writing-in .lin .dot,.writing-in .lin .hd span{transition:none}
+/* one sky behind Writing and Infinite frontier. It is fixed, so the jump between them is one continuous flight */
+#warp{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none}
+.close{border-top-color:transparent!important}
+/* the ship lays out the builds, and the builds become stars */
+.carrying :is(#builds,#writing) :is(.rv,.app){transition:none}
+.warping .close .rv{transition:none;opacity:1;transform:none}
 
 /* reduced motion: keep fades, drop movement */
 @media(prefers-reduced-motion:reduce){
@@ -753,28 +794,35 @@ html.lock{overflow:hidden}
 </div></section>
 
 <section class="lineage" id="skills"><svg class="split" id="split" aria-hidden="true"></svg><div class="wrap">
-  <div class="head"><h2 class="rv">Every skill<br>has a source.</h2><p class="rv">Each place on that path left me with something. These are the skills I use as a product manager today, each traced back to where I first learned it. One row runs through every column.</p></div>
+  <div class="head"><h2 class="rv">Every skill <br>has a source.</h2><p class="rv">What I bring to a team, and where I learned it.</p></div>
   <div class="lin" id="lin"></div>
-  <p class="lin-note rv" id="lin-note"><span class="fl"></span><span>Every other skill branched from the same thread: a question I wanted answered, and care for how the answer feels to the person using it.</span></p>
+  <p class="lin-note" id="lin-note"><i aria-hidden="true"></i><span>Learned here</span><i class="re" aria-hidden="true"></i><span>Used again</span></p>
 </div></section>
 
+<svg id="write" aria-hidden="true" opacity="0"><g></g><path class="ry"/><circle r="34" fill="url(#fall-g)"/><circle r="3.2" fill="#fff6e6"/></svg>
 <section class="light" id="cases"><div class="wrap">
-  <div class="head"><h2 class="rv">The skills,<br>at work.</h2><p class="rv">Two problems I worked on, told properly: the situation, the constraints, the decisions I made and why, and what happened.</p></div>
+  <div class="head"><h2 class="rv">The skills, <br>at work.</h2><p class="rv">Two problems, the decisions I made, and what happened.</p></div>
   <div class="seg" role="tablist" id="tabs" aria-label="Case studies"><span class="knob" aria-hidden="true"></span></div>
   <div class="case" id="case" role="tabpanel"></div>
 </div><div class="skyl" aria-hidden="true"><canvas class="sf" data-stars="90"></canvas></div></section>
 
+<svg id="fall" aria-hidden="true" opacity="0"><defs><radialGradient id="fall-g"><stop offset="0" stop-color="#ffdba6" stop-opacity=".6"/><stop offset=".3" stop-color="#ffc474" stop-opacity=".18"/><stop offset="1" stop-color="#ffc474" stop-opacity="0"/></radialGradient></defs><path/><circle r="34" fill="url(#fall-g)"/><circle r="3.2" fill="#fff6e6"/></svg>
 <section class="mind" id="mind" aria-label="How knowledge reached me, from the first question to AI">
   <div class="vpin"><div class="vstage">
     <canvas id="vcan" aria-hidden="true"></canvas>
     <div class="vcol" id="vcol"><h2 class="vttl" id="vttl">Mind and machine,<br>becoming one.</h2>
     <div class="vcap" id="vcap" aria-live="polite"></div></div>
     <template id="vlead"><p class="vlead">First we asked why. Then we spoke, painted, wrote, printed, filmed, linked, and now we have minds that answer back. Each new medium felt like a threat to the one before it, and each one carried us further. David Deutsch argues in <cite>The Beginning of Infinity</cite> that knowledge has no ceiling, because every good explanation opens new problems worth solving. AI is how more of us get to keep going.</p></template>
-    <button class="vctl" id="vctl" type="button"></button>
+    <div class="mrow"><button class="vctl" id="vctl" type="button"></button><span id="vhint" class="num" aria-hidden="true"></span></div>
     <div class="rail erail" id="erail" aria-label="Jump to a chapter"></div>
   </div></div>
 </section>
 
+<svg id="carry" aria-hidden="true" opacity="0"><defs>
+<linearGradient id="cy-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d2e3"/><stop offset=".2" stop-color="#6b7487"/><stop offset=".55" stop-color="#1d2230"/><stop offset="1" stop-color="#0b0e15"/></linearGradient>
+<linearGradient id="cy-e" gradientUnits="userSpaceOnUse" x1="-150" x2="-1000" y1="0" y2="0"><stop offset="0" stop-color="#ffe2b4" stop-opacity=".95"/><stop offset=".2" stop-color="#ffc474" stop-opacity=".55"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/></linearGradient>
+<pattern id="cy-p" width="13" height="9" patternUnits="userSpaceOnUse"><rect width="13" height="9" fill="#a8761a"/><rect x="1" y="1" width="11.4" height="7.4" fill="#e2a93a"/></pattern></defs>
+<g id="cy-ship"><path d="M-150 -5V5L-1000 2V-2Z" fill="url(#cy-e)"/><path d="M10 -88A17 88 0 0 0 10 88" fill="none" stroke="#a87c2a" stroke-width="7"/><path d="M-146 -66L-104 -70L10 -16L-128 -8ZM-146 66L-104 70L10 16L-128 8Z" fill="url(#cy-p)" stroke="#ffd99a"/><path d="M-152 -9C-90 -34 20 -26 190 0C20 26 -90 32 -152 9Z" fill="url(#cy-h)" stroke="#eef1f8" stroke-opacity=".55"/><path d="M-152 -12H-166V12H-152Z" fill="#2b3140" stroke="#8d93a8"/><path d="M10 -88A17 88 0 0 1 10 88" fill="none" stroke="#e8b04a" stroke-width="7"/><circle cx="6" r="5" fill="#ffe2b4"/></g><g id="cy-dots"></g></svg>
 <section id="builds"><div class="wrap">
   <div class="head"><h2 class="rv">What came out <br>the other side.</h2><p class="rv">I started with GPT-3 and have used nearly every model since. Building prototypes, interfaces and the tech behind them taught me the engineer's side, and turned a product manager into a product builder. In these builds, data stays on the device unless you choose otherwise, AI only advises, and the core works without an account or key. Open any one for its story.</p></div>
   <div class="tl rv" id="tl" role="group" aria-label="When each build began, February to December 2026"></div>
@@ -806,19 +854,19 @@ html.lock{overflow:hidden}
 
 <dialog class="story" id="story" aria-labelledby="st-h"><div class="in" id="story-in"></div></dialog>
 
-<section class="close" id="contact"><canvas id="warp" aria-hidden="true"></canvas><div class="wrap">
-  <h2 class="rv">Infinite frontier<button class="egg" id="egg" type="button" aria-label="Play Infinite frontier, a small game" title="There is one more thing"><span class="fl" aria-hidden="true"></span><svg viewBox="-50 -50 100 100" aria-hidden="true"><defs>
-<linearGradient id="eg-t" x1="1" x2="0"><stop offset="0" stop-color="#ffcf87" stop-opacity=".8"/><stop offset="1" stop-color="#ffcf87" stop-opacity="0"/></linearGradient>
-<linearGradient id="eg-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd694"/><stop offset=".6" stop-color="#fff3dc"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>
-<linearGradient id="eg-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd694" stop-opacity=".6"/><stop offset="1" stop-color="#ffcf87" stop-opacity="0"/></linearGradient>
-<radialGradient id="eg-g"><stop offset="0" stop-color="#ffcf87" stop-opacity=".4"/><stop offset="1" stop-color="#ffcf87" stop-opacity="0"/></radialGradient></defs>
-<g id="eg-ship" opacity="0"><path id="eg-tail" fill="url(#eg-t)"/><path d="M-6 0L-19 -11L-22 -11L-15 0L-22 11L-19 11Z" fill="#c9a25c"/><path d="M-20 -2.6Q2 -5.4 22 0Q2 5.4 -20 2.6Z" fill="#eef1f8"/><circle cx="10" r="1.5" fill="#f2b45e"/></g>
-<g id="eg-book" opacity="0" stroke-linejoin="round"><ellipse id="eg-bg" cx="-15" cy="0" rx="52" ry="42" fill="url(#eg-g)"/><path id="eg-rc" fill="#1b1e28" stroke="#8b91a1" stroke-width="1"/><path id="eg-rp" fill="#fff3dc" stroke="#c9a25c" stroke-width=".6"/><path id="eg-rl" fill="none" stroke="#a98545" stroke-width=".9"/><path id="eg-lc" fill="#1b1e28" stroke="#8b91a1" stroke-width="1"/><path id="eg-lp" fill="#fff3dc" stroke="#c9a25c" stroke-width=".6"/><path id="eg-ll" fill="none" stroke="#a98545" stroke-width=".9"/><path id="eg-sh" fill="#fffaf0" stroke="#c9a25c" stroke-width=".6"/><path id="eg-ti" d="M-11.5 -21V19M-6 -11H9M-6 -7H4" fill="none" stroke="#f2b45e" stroke-width="1.1" opacity="0"/></g>
-<g id="eg-door" opacity="0"><ellipse class="glow" cx="4" cy="-10" rx="46" ry="52" fill="url(#eg-g)"/><path id="eg-spill" fill="url(#eg-s)"/><rect id="eg-in" x="-15" y="-41" width="30" height="60" fill="url(#eg-l)"/><path id="eg-leaf" fill="#1b1e28" stroke="#8b91a1" stroke-width="1"/><circle id="eg-knob" r="1.4" fill="#f2b45e"/><path d="M-15 19V-41H15V19" fill="none" stroke="#c4c9d6" stroke-width="1.4"/></g></svg></button></h2>
+<canvas id="warp" aria-hidden="true"></canvas>
+<section class="close" id="contact"><div class="wrap">
+  <h2 class="rv">Infinite frontier<button class="egg" id="egg" type="button" tabindex="-1" aria-hidden="true"><span class="fl" aria-hidden="true"></span><svg viewBox="-50 -50 100 100" aria-hidden="true"><defs>
+<linearGradient id="eg-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ink)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--ink)" stop-opacity="0"/></linearGradient>
+<linearGradient id="eg-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--light)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--light)" stop-opacity="0"/></linearGradient>
+<linearGradient id="eg-l" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--light)"/><stop offset="1" style="stop-color:color-mix(in oklab,var(--light) 45%,var(--bg))"/></linearGradient>
+<radialGradient id="eg-g"><stop offset="0" style="stop-color:var(--light)" stop-opacity=".34"/><stop offset="1" style="stop-color:var(--light)" stop-opacity="0"/></radialGradient></defs>
+<g id="eg-all" opacity="0"><g id="eg-body"><path id="eg-tail" fill="url(#eg-t)"/><g id="eg-hinge"><g id="eg-glow" opacity="0"><ellipse id="eg-dg" rx="46" ry="63" fill="url(#eg-g)"/><path id="eg-spill" fill="url(#eg-s)"/></g><rect id="eg-in" x="0" y="-53" width="30" height="72" fill="url(#eg-l)" opacity="0"/><path id="eg-right" class="ln"/><path id="eg-rt" class="tx"/><path id="eg-left" class="ln"/><path id="eg-lt" class="tx"/><path id="eg-page" class="ln"/><circle id="eg-knob" r="0" class="kn"/></g></g><circle id="eg-spark" r="7" class="lt"/></g></svg></button></h2>
   <p class="sub rv">AI is not a threat to people who love to learn. It is the best chance in a generation to reinvent yourself, and to get a little closer to knowledge without limit.</p>
   <p class="sub2 rv">Next for me: Origin Medical, applying AI to prenatal diagnostics. I am always glad to talk about healthcare, AI and well-made software.</p>
-  <div class="acts rv"><a class="btn" href="mailto:harshabalakrishnan@proton.me"><svg class="ic" aria-hidden="true"><use href="#ph-envelope-simple"/></svg>Email me</a><span class="icons"><a class="ico" href="writing.html" aria-label="Writing" title="Writing"><svg class="ic" aria-hidden="true"><use href="#ph-pen-nib"/></svg></a><a class="ico" href="https://www.linkedin.com/in/harsha-balakrishnan" aria-label="LinkedIn" title="LinkedIn"><svg class="ic" aria-hidden="true"><use href="#ph-linkedin-logo"/></svg></a><a class="ico" href="https://github.com/harshabala" aria-label="GitHub" title="GitHub"><svg class="ic" aria-hidden="true"><use href="#ph-github-logo"/></svg></a></span></div>
+  <div class="acts rv"><a class="btn" href="mailto:harshabalakrishnan@proton.me"><svg class="ic" aria-hidden="true"><use href="#ph-envelope-simple"/></svg>Email me</a><span class="icons"><a class="ico" href="writing.html" aria-label="Writing" title="Writing"><svg class="ic" aria-hidden="true"><use href="#ph-pen-nib"/></svg></a><a class="ico" href="https://www.linkedin.com/in/harsha-balakrishnan" aria-label="LinkedIn" title="LinkedIn"><svg class="ic" aria-hidden="true"><use href="#ph-linkedin-logo"/></svg></a><a class="ico" href="https://x.com/harshabala" aria-label="X" title="X"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z"/></svg></a><a class="ico" href="https://github.com/harshabala" aria-label="GitHub" title="GitHub"><svg class="ic" aria-hidden="true"><use href="#ph-github-logo"/></svg></a></span></div>
 </div></section>
+<div id="gate" aria-hidden="true" hidden></div>
 
 
 <script>
@@ -867,7 +915,7 @@ const LINKS={uni:[['rguhs.ac.in','https://www.rguhs.ac.in/'],['What is a PharmD?
 const N=STEPS.length;
 
 /* cards and rail */
-$('#cards').innerHTML=STEPS.map(m=>`<article class="card"><p class="shift"><span class="fl"></span>${m.shift} <span class="yr num">${m.yr}</span></p><p class="role">${m.role}</p>${LINKS[m.id]?`<p class="lks">${LINKS[m.id].map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}<svg class="ic" aria-hidden="true"><use href="#ph-arrow-up-right"/></svg></a>`).join('')}</p>`:''}<h3>${m.skill}</h3><p class="body">${m.body}</p>${m.proof.length?`<div class="proof">${m.proof.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div>`:''}${m.turn?`<p class="today"><b>Why the ray bent:</b> ${m.turn}</p>`:''}</article>`).join('');
+$('#cards').innerHTML=STEPS.map((m,i)=>`<article class="card"><p class="shift"><span class="fl"></span>${m.shift} <span class="yr num">${m.yr}</span></p><p class="role">${m.role}</p>${LINKS[m.id]?`<p class="lks">${LINKS[m.id].map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}<svg class="ic" aria-hidden="true"><use href="#ph-arrow-up-right"/></svg></a>`).join('')}</p>`:''}<h3>${m.skill}</h3><p class="body">${m.body}</p>${m.proof.length?`<div class="proof">${m.proof.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div>`:''}${m.turn?`<p class="today"><b>Why the ray bent:</b> ${m.turn}</p>`:''}</article>`).join('');
 $('#rail').innerHTML=STEPS.map((m,i)=>`<button type="button" data-i="${i}" aria-label="${m.name}, ${m.yr}"><b>${m.short}</b><span>${m.yr}</span></button>`).join('');
 const cards=$$('.card'),ticks=$$('#rail button');
 
@@ -921,7 +969,8 @@ $('#orbits').setAttribute('viewBox',`0 -8 ${VW} ${N*BH+16}`);
 const mission=$('#mission');let active=-1;
 /* the light falls through all eight layers in one move and rests in the last. After that it goes wherever you point.
    p: how far the ray is drawn, at: where the bright point sits, sel: the layer being read */
-const FALL=.9,MP={p:calm?N:0,at:calm?N:0,sel:calm?N-1:0,on:!calm,end:calm,tw:null},mcards=$('#cards'),mhint=$('#mhint');
+const FALL=STEPS.map(m=>1.2+m.body.split(' ').length/7),/* seconds in each layer: a brisk read of the same text a click shows */
+ MP={p:calm?N:0,at:calm?N:0,sel:calm?N-1:0,on:!calm,end:calm,tw:null},mcards=$('#cards'),mhint=$('#mhint');
 mhint.textContent=matchMedia('(hover:hover)').matches?'Move over a layer to read its story':'Tap a layer to read its story';
 function drawMission(){const {p,at,sel}=MP,i=Math.min(N-1,Math.floor(at)),u=at-i;
  segs.forEach((s,k)=>s.setAttribute('stroke-dashoffset',(1-clamp(p-k)).toFixed(4)));
@@ -943,19 +992,17 @@ function build(){}
 /* lineage: columns are the mediums the ray passed through (Origin is still ahead) */
 const MOVES=STEPS.slice(0,7);
 const CAPS=[
- ['Curiosity and taste','Asking why, then caring how the answer feels to the person. Present in every medium.',[0,1,2,3,4,5,6],1],
- ['Explaining a complex domain','Breaking down science and regulation for clients, sales and engineers',[1,5]],
- ['Discovery with experts','Clinicians, patients, finance teams and model risk managers',[1,2,3,5]],
- ['Risk thinking','Weighing benefit against harm before acting',[1,5]],
- ['Designing for the person','Patients, clinicians and analysts, not only the record',[2,3]],
- ['Specs built for compliance','HIPAA, HL7 FHIR, SNOMED CT and SR 11-7',[3,5]],
- ['Hearing the customer','Turning what clients struggle with into clear asks for product and engineering',[4,5]],
- ['Design and UX','Figma, user journeys and first-principles flows',[3,5,6]],
- ['Designing AI systems','Agents, RAG with citations, access control and audit logs',[5,6]],
- ['Thinking in software','From computer science at school to shipping with AI agents',[0,6]]
+ ['Curiosity and taste','The thread through every place',[0,1,2,3,4,5,6],1,[],'Always'],
+ /* two skills for each kind of reader. The 5th value is where it was learned, the 6th opens a group */
+ ['Weighing risk','Benefit against harm, before acting',[1,5],0,[1],'Business'],
+ ['Owning it end to end','From RFP and POC to delivery',[5],0,[5]],
+ ['Designing for the person','The right information, to the right person',[2,3],0,[2],'Product'],
+ ['Hearing the customer','Struggles turned into clear asks',[4,5],0,[4]],
+ ['Specs built for compliance','HIPAA, FHIR, SNOMED CT and SR 11-7',[3,5],0,[3],'Engineering'],
+ ['Building AI systems','Agents, RAG with citations, audit logs',[0,5,6],0,[0,6]]
 ];
-$('#lin').innerHTML=`<div class="hd"><span style="text-align:left">Skill today</span>${MOVES.map(m=>`<span>${m.short}</span>`).join('')}</div>`+
- CAPS.map(c=>`<div class="row rv${c[3]?' cur':''}"><svg class="arcs" aria-hidden="true"></svg><div><b>${c[0]}</b><small>${c[1]}</small></div>${MOVES.map((m,i)=>c[2].includes(i)?`<span class="dot${c[3]?' cur':''}" data-l="${m.short}" title="${m.name}"></span>`:'<span class="no"></span>').join('')}</div>`).join('');
+$('#lin').innerHTML=`<div class="hd"><span>Skill today</span>${MOVES.map(m=>`<span>${m.short}</span>`).join('')}</div>`+
+ CAPS.map(c=>`<div class="row rv${c[3]?' cur':c[5]?' g':''}"><svg class="arcs" aria-hidden="true"></svg><span class="grp">${c[5]||''}</span><div><b>${c[0]}</b><small>${c[1]}</small></div>${MOVES.map((m,i)=>c[2].includes(i)?`<span class="dot${c[3]?' cur':c[4].includes(i)?'':' re'}" data-l="${m.short}" title="${c[3]?m.name:(c[4].includes(i)?'Learned: ':'Used again: ')+m.name}"></span>`:'<span class="no"></span>').join('')}</div>`).join('');
 const LROWS=$$('#lin .row').map(r=>({r,dots:[...r.querySelectorAll('.dot')],paths:[]}));
 /* constellation: each skill's sources are joined by arcs that draw as the row scrolls through */
 function layoutLin(){LROWS.forEach(L=>{const sv=L.r.querySelector('.arcs');sv.innerHTML='';L.paths=[];
@@ -963,26 +1010,30 @@ function layoutLin(){LROWS.forEach(L=>{const sv=L.r.querySelector('.arcs');sv.in
  const c=L.dots.map(d=>{const b=d.getBoundingClientRect();return[b.left+b.width/2-rb.left,b.top+b.height/2-rb.top]});
  for(let i=1;i<c.length;i++){const [x1,y]=c[i-1],[x2]=c[i],h=Math.min(26,(x2-x1)*.3);
   L.paths.push(el('path',{d:`M${x1.toFixed(1)} ${y.toFixed(1)}Q${((x1+x2)/2).toFixed(1)} ${(y-h*2).toFixed(1)} ${x2.toFixed(1)} ${y.toFixed(1)}`,pathLength:1},sv))}})}
-function drawLin(){LROWS.forEach(L=>{const b=L.r.getBoundingClientRect();if(b.bottom<-40||b.top>innerHeight+40)return;
+function drawLin(){const land=1-$('#skills').getBoundingClientRect().top/innerHeight;/* 1 when the section fills the window, and by then every row is drawn */
+ LROWS.forEach((L,ri)=>{const b=L.r.getBoundingClientRect();if(b.bottom<-40||b.top>innerHeight+40)return;
  if(L===LROWS[0]&&innerWidth>1100)return;/* on wide windows the points of light from the lens fill the first row */
- const n=L.dots.length,p=calm?1:clamp((innerHeight*.86-b.top)/(innerHeight*.34));
+ const n=L.dots.length,p=calm?1:Math.max(clamp((innerHeight*.86-b.top)/(innerHeight*.34)),clamp((land-.42-ri*.05)/.25));
  L.dots.forEach((d,i)=>d.classList.toggle('on',p>=i/n*.92));
  L.paths.forEach((pa,i)=>{pa.style.strokeDashoffset=(1-clamp((p-i/n*.92)/(.92/n))).toFixed(3)})})}
 
 /* from the lens to the chart. The scan at the focus finds seven points of light, one for each place. As you scroll they
    drift down the margin beside the text, and each lands in its own column as a dot of the curiosity row. */
+/* where things sit in the lens drawing: the lens, the focus, and the place where the merged ray starts to spread.
+   SCAN.t is the clock that starts when the rays meet, SCAN.o is how far the waves have opened */
+const SCAN={t:0,o:0,last:0},lensAt=(W,H)=>{const mob=W<600,X=W*(mob?.36:.46),F=X+Math.min(200,W*(mob?.24:.16));return{mob,X,F,S:F+Math.min(110,W*(mob?.12:.095))}};
 const spS=$('#skills'),spH=$('#skills .head'),spC=$$('#lin .hd span').slice(1),spLens=$('#lens'),spLoop=$('.loop'),
  spM=MOVES.map(()=>el('circle',{r:2.5,opacity:0},$('#split'))),spAt=[[-.3,.34],[.22,.46],[-.08,.6],[.4,.72],[-.42,.8],[.1,.88],[-.2,1]],/* angle and distance of each point in the scan */
  cub=(a,b,c,d,u)=>{const v=1-u;return v*v*v*a+3*v*v*u*b+3*v*u*u*c+u*u*u*d};
 function drawSplit(){if(innerWidth<=1100)return;const b=spS.getBoundingClientRect(),h=innerHeight;if(b.top>h*2.2||b.bottom<0)return;
  const c=spLens.getBoundingClientRect(),y0=spH.getBoundingClientRect().bottom-b.top,cr=c.right-b.left,room=b.right-c.right,
-  fx=c.left-b.left+c.width*.46+Math.min(200,c.width*.16),fy=c.top-b.top+c.height/2,reach=Math.min(210,cr-fx-12),ym=(c.bottom-b.top)*.4,/* fx, fy is the focus in drawLens */
+  fx=c.left-b.left+lensAt(c.width,c.height).S,fy=c.top-b.top+c.height/2,reach=Math.min(210,cr-fx-12),ym=(c.bottom-b.top)*.4,/* fx, fy is where the ray starts to spread in drawLens */
   q=calm?1:clamp((clamp(1-spLoop.getBoundingClientRect().top/h)-.8)/.2),d=calm?1:clamp(1-b.top/h),row=LROWS[0];
  spM.forEach((n,i)=>{const [an,di]=spAt[i],dot=row.dots[i],r=dot.getBoundingClientRect(),x1=r.left+r.width/2-b.left,y1=r.top+r.height/2-b.top,
    hx=fx+Math.cos(an)*di*reach,hy=fy+clamp(Math.sin(an)*di*reach,-c.height*.42,c.height*.42),gx=cr+room*(.15+.5*((i*.37)%1)),
    t=clamp((d-i*.035)/.74),u=t*t*(3-2*t),A=u<.5,k=A?u*2:u*2-1,done=t>=1;
   n.setAttribute('cx',(A?cub(hx,gx,gx,gx,k):cub(gx,gx,x1,x1,k)).toFixed(1));n.setAttribute('cy',(A?cub(hy,hy,hy,ym,k):cub(ym,y0,y0,y1,k)).toFixed(1));
-  n.setAttribute('r',lerp(2.5,dot.offsetWidth/2,u).toFixed(2));n.setAttribute('opacity',done?0:clamp(q*7-i).toFixed(2));
+  n.setAttribute('r',lerp(2.5,dot.offsetWidth/2,u).toFixed(2));n.setAttribute('opacity',done?0:(clamp(q*7-i)*Math.max(SCAN.o,clamp(d*6))).toFixed(2));
   dot.classList.toggle('on',done);spC[i].classList.toggle('lit',done);if(i&&row.paths[i-1])row.paths[i-1].style.strokeDashoffset=(1-clamp((t-.8)/.2)).toFixed(3)})}
 
 /* statement words */
@@ -1236,7 +1287,7 @@ function showCase(i,anim){const c=CASES[i];
   <div class="st"><h4><i>2</i>Constraints</h4><ul>${c.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <div class="st"><h4><i>3</i>Decisions, and why</h4><div class="dec">${c.dec.map((x,k)=>`<div><button class="dq" type="button" aria-expanded="${k===0}" aria-controls="da${i}${k}"><span class="n">${k+1}</span><span>${x[0]}</span><svg class="pm" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></button><div class="da" id="da${i}${k}"><p>${x[1]}</p></div></div>`).join('')}</div></div>
   <div class="st out"><h4><i>4</i>Outcome</h4>${c.out.map(o=>`<div><strong>${o[0]}</strong><span>${o[1]}</span></div>`).join('')}</div>
- </div><p class="learn"><span class="fl" aria-hidden="true"></span><span><b>What I learned.</b> ${c.learn}</span></p><p class="note">Client and colleague names are left out on purpose.</p>`;
+ </div><p class="learn"><span class="fl" aria-hidden="true"></span><span><b>What I learned.</b> ${c.learn}</span></p>`;
  if(anim&&!calm)[...caseEl.children].forEach((n,k)=>n.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:400,delay:[0,60,100,130,150][k]||150,easing:'cubic-bezier(0.23,1,0.32,1)',fill:'backwards'}));
 }
 caseEl.addEventListener('click',e=>{const q=e.target.closest('.dq');if(!q)return;const open=q.getAttribute('aria-expanded')!=='true';caseEl.querySelectorAll('.dq').forEach(d=>d.setAttribute('aria-expanded',d===q&&open))});
@@ -1438,39 +1489,112 @@ let QW=0,QH=0,VP=[],DU=[],vIdx=-2;const VF=getComputedStyle(document.body).fontF
 erail.innerHTML=CHAP.map((c,i)=>`<button type="button" data-i="${i}"><b>${c.h}</b><span>${c.s}</span></button>`).join('');
 const ebtn=$$('#erail button');
 /* the story plays by itself. Each chapter stays long enough to read, then the last one becomes the ship and holds.
-   It runs only while the scene fills most of the window, and remembers its place if you leave and come back. */
-const LEAD=$('#vlead').content.firstElementChild.outerHTML,SHORT='<p class="vlead">Each new medium felt like a threat to the one before it, and each one carried us further.</p>',vcol=$('#vcol'),vttl=$('#vttl');if(!calm)vcol.classList.add('open');
-const secs=t=>1.6+t.split(/\s+/).length/4.6,DUR=[secs('Mind and machine, becoming one. '+SHORT.replace(/<[^>]+>/g,''))+.8,...CHAP.map(c=>secs(c.h+' '+c.t)),4.5];
-const AP={p:0,on:true,seek:null,end:false,seen:false},vctl=$('#vctl');
+   It runs only while the scene fills most of the window. Leave midway and it carries on when you return; leave after the ship and it starts over. */
+const LEAD=$('#vlead').content.firstElementChild.outerHTML,vcol=$('#vcol'),vttl=$('#vttl');if(!calm)vcol.classList.add('open');
+const secs=t=>1.6+t.split(/\s+/).length/4.6,DUR=[12.5,...CHAP.map(c=>secs(c.h+' '+c.t)),4.5];
+const AP={p:0,on:true,seek:null,end:false,seen:false},vctl=$('#vctl'),vhint=$('#vhint');let leadW=[];
+/* out of view: a pause does not outlive the visit, and a finished story is ready to play again */
+function rest(){if(AP.end){AP.end=false;AP.seek=null;AP.p=0;vIdx=-2}else if(AP.on)return;AP.on=true;ctl()}
+/* the opening's words, each in its own span so the light can move through them */
+function splitLead(){const tw=document.createTreeWalker(vcap,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+ for(const t of ns){const f=document.createDocumentFragment();for(const s of t.data.split(/(\s+)/)){if(!s)continue;if(/^\s/.test(s)){f.append(s);continue}const w=document.createElement('span');w.className='w';w.textContent=s;f.append(w)}t.replaceWith(f)}
+ return[...vcap.querySelectorAll('.w')]}
 const beatOf=p=>{let n=0;while(n<SHIPN&&p>=TB0[n+1])n++;return n},beat=()=>AP.seek?AP.seek.n:beatOf(AP.p);
 const VI={pause:['Pause','M200 32h-32a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h32a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16ZM88 32H56a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h32a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16Z'],play:['Play','M232 114 88 26a16 16 0 0 0-24 14v176a16 16 0 0 0 24 14l144-88a16 16 0 0 0 0-28Z']};
 function ctl(){const k=AP.on&&!AP.end?'pause':'play',t=AP.end?'Play again':VI[k][0];vctl.innerHTML=`<svg viewBox="0 0 256 256" aria-hidden="true"><path d="${VI[k][1]}"/></svg>${t}`;vcap.setAttribute('aria-live',k==='pause'?'off':'polite')}
 function seek(n,D=900){AP.end=false;AP.seek={a:AP.p,b:AP.on?TB0[n]+1e-4:n===SHIPN?1:lerp(TB0[n],TB0[n+1],n?.6:.2),n,t:0,D};ctl()}
-function advance(dt){const r=vpin.getBoundingClientRect();if(r.top>innerHeight*.2||r.bottom<innerHeight*.6||document.documentElement.classList.contains('lock'))return;
+function advance(dt){const r=vpin.getBoundingClientRect();if(r.bottom<=1||r.top>=innerHeight-1){rest();return}if(r.top>innerHeight*.2||r.bottom<innerHeight*.6||document.documentElement.classList.contains('lock'))return;
  if(AP.seek){const q=AP.seek;q.t+=dt*1000;const u=clamp(q.t/q.D);AP.p=lerp(q.a,q.b,easeIO(u));if(u>=1)AP.seek=null}
  else if(AP.on&&!AP.end){const n=beatOf(AP.p);AP.p=Math.min(TB0[n+1],AP.p+(TB0[n+1]-TB0[n])/DUR[n]*dt)}
- if(!AP.seek&&AP.p>=1&&!AP.end){AP.end=true;ctl()}
- if(!AP.seen&&!AP.seek&&AP.p>EM+(1-EM)*.3){AP.seen=true;STORY.on()}}
-/* scrolling turns the chapters. The section lets go once the ship has been seen, or upward from the opening */
-const STORY={can:d=>!calm&&!AP.seen&&(d>0||beat()>0),go(d){const n=beat()+d;if(n>=0&&n<=SHIPN)seek(n)},on(){}};
-ctl();vctl.addEventListener('click',()=>{if(AP.end){AP.on=true;seek(1,1600)}else{AP.on=!AP.on;ctl()}});
-/* choosing a chapter goes there. If the story is paused it stays paused, with that chapter's ideas in view */
-ebtn.forEach(b=>b.addEventListener('click',()=>seek(+b.dataset.i+1)));
+ if(!AP.seek&&AP.p>=1&&!AP.end){AP.end=true;AP.seen=true;ctl();STORY.on()}}
+/* scrolling turns the chapters. The section lets go once the ship and its closing paragraph have played, or upward from the opening.
+   On later visits the chapters can be passed freely, but the ship still holds until its paragraph has been shown */
+const STORY={last:()=>beat()===SHIPN&&!AP.end,can:d=>!calm&&(!AP.seen||(d>0&&STORY.last()))&&(d>0||beat()>0),
+ go(d){const n=beat()+d;if(n>SHIPN){if(!AP.on){AP.on=true;ctl()}return}/* paused on the ship: a scroll lets it finish */if(n>=0)seek(n)},on(){}};
+ctl();vctl.addEventListener('click',()=>{if(AP.end){AP.on=true;seek(0,1600)}else{AP.on=!AP.on;ctl()}});
+/* choosing a chapter plays from there, even if the story was paused */
+ebtn.forEach(b=>b.addEventListener('click',()=>{AP.on=true;seek(+b.dataset.i+1)}));
 function capHTML(c){return `<p class="vk">${c.k}</p><h3>${c.h}</h3><p class="vt">${c.t}</p>`}
-/* what the caption says: a line or two while it plays, everything I wrote when it is paused */
-function beatHTML(n,full){if(!n)return full?LEAD:SHORT;if(n===SHIPN)return full||AP.end?capHTML(FIN):`<p class="vk">${FIN.k}</p><h3>${FIN.h}</h3>`;
+/* what the caption says: the opening is always the whole paragraph. After it, a line or two while it plays, everything I wrote when it is paused */
+function beatHTML(n,full){if(!n)return LEAD;if(n===SHIPN)return capHTML(FIN);/* the closing paragraph arrives with the ship */
  const c=CHAP[n-1],k=`${n} of ${CHAP.length}`;return full?`<p class="vk">${k}</p><h3>${c.h}</h3>`+ERAS.slice(...c.e).map(e=>`<p class="vt">${e.h===c.h?'':`<b>${e.h}.</b> `}${e.t}</p>`).join(''):capHTML({k,h:c.h,t:c.t})}
 if(calm)vcap.innerHTML=LEAD+capHTML(FIN)+`<ol>${ERAS.map(e=>`<li><b>${e.h}.</b> ${e.t}</li>`).join('')}</ol>`;
 function sizeVoid(){const r=vcan.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);QW=r.width;QH=r.height;vcan.width=Math.round(QW*dpr);vcan.height=Math.round(QH*dpr);vx.setTransform(dpr,0,0,dpr,0,0);
  let s3=5;const R=()=>(s3=(s3*16807)%2147483647)/2147483647;VP=[];
  ERAS.forEach((E,i)=>{const t0=E0+i*ES;const nw=E.w.length;for(let k=0;k<40+nw;k++){const w=k<nw?E.w[k]:null;VP.push({i,w,c:E.c,s:t0-.03+(w?k/nw*ES*.8:R()*ES*.85),L:w?.12:.1+R()*.08,a0:R()*6.2832,R0:w?.38+R()*.2:.6+R()*.45,sz:w?13:.5+R()*1.1,al:w?.9:.3+R()*.6,ro:1.55+R()*2.6})}});
  DU=Array.from({length:220},()=>({r:1.5+Math.pow(R(),.8)*3.2,a:R()*6.2832,w:.5+R()*1.2,al:.25+R()*.6,th:R()}))}
+/* the skills, at work: the light drops through the column of the place where the case happened and switches on each skill used there.
+   It leaves the chart as one ray, crosses into the next page and writes the four steps from left to right. The page moves with it */
+const WR={on:false,n:0,end:null,words:[],fx:0,fy:0,burn:0,a:0,b:0,sky:0,hide:false},wrS=$('#write'),PLACE=[5,3];/* Regulatory review: Solytics. Chronic care: Tata MD */
+function writeIn(y0,y1,sync,done){const place=PLACE[Math.max(0,tabBtns.findIndex(b=>b.getAttribute('aria-selected')==='true'))],name=MOVES[place].short,rt=document.documentElement,D=WR.n++?1600:2300,
+  all=LROWS.flatMap(L=>L.dots),col=all.filter(n=>n.dataset.l===name),heads=$$('#lin .hd span'),hd=heads[place+1],rest=[...all.filter(n=>!col.includes(n)),...heads.filter(n=>n!==hd)],arcs=$$('#lin .row:not(.cur) .arcs'),
+  st=$$('#case .st'),h2=$('#cases h2'),sg=$('#cases'),[rules,path,glow,head]=wrS.children,ease=u=>u*u*(3-2*u),sg2=(u,a,b)=>clamp((u-a)/(b-a)),used=[...rest,...col,...arcs,...st.flatMap(n=>[...n.children])];let raf=0,t0=0;
+ rules.innerHTML='';const ln=st.map(()=>el('line',{},rules));rt.classList.add('writing-in');WR.on=true;
+ const clean=()=>{cancelAnimationFrame(raf);for(const n of used)n.style.opacity=n.style.transform=n.style.background=n.style.borderColor='';st.forEach(n=>n.style.borderTopColor='');wrS.setAttribute('opacity',0);rt.classList.remove('writing-in');WR.on=false};
+ WR.end=()=>{clean();done()};
+ raf=requestAnimationFrame(function f(ts){t0=t0||ts;const a=clamp((ts-t0)/D);scrollTo(0,a<1?lerp(y0,y1,ease(sg2(a,.16,.84))):y1);sync();
+  const R=n=>n.getBoundingClientRect(),mid=n=>{const q=R(n);return[q.left+q.width/2,q.top+q.height/2]},rc=st.map(R),cx=mid(hd)[0],seam=R(sg).top,hr=document.createRange();hr.selectNodeContents(h2);const hb=hr.getBoundingClientRect(),tb=R($('#tabs')),low=Math.max(...LROWS.map(L=>R(L.r).bottom));
+  const P=[[cx,R(hd).bottom+4],[cx,low],[cx,Math.max(seam,low+2)],[Math.min(cx-40,hb.right+60),tb.top+tb.height*.4],[rc[0].left-40,rc[0].top-14]],lead=P.length;rc.forEach((q,j)=>{P.push([q.left,q.top+.5],[q.right,q.top+.5]);if(j<3)P.push([q.right+(rc[j+1].left-q.right)/2,q.top+10])});
+  const L=P.slice(1).map((q,i)=>Math.hypot(q[0]-P[i][0],q[1]-P[i][1])),tot=L.reduce((x,y)=>x+y),at=s=>{for(let i=0;i<L.length;i++){if(s<=L[i])return[lerp(P[i][0],P[i+1][0],L[i]?s/L[i]:0),lerp(P[i][1],P[i+1][1],L[i]?s/L[i]:0)];s-=L[i]}return P[P.length-1]},
+   s=ease(sg2(a,.02,.97))*tot,t=Math.max(0,s-innerWidth*.43*Math.sin(Math.PI*sg2(a,0,1.02))),pt=[at(t)];let c=0;L.forEach((l,i)=>{c+=l;if(c>t&&c<s)pt.push(P[i+1])});const hp=at(s);pt.push(hp);
+  path.setAttribute('d','M'+pt.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'));for(const n of [glow,head]){n.setAttribute('cx',hp[0]);n.setAttribute('cy',hp[1])}
+  const out=1-sg2(a,.95,1);wrS.setAttribute('opacity',1);path.setAttribute('opacity',.95*out);glow.setAttribute('opacity',.85*out);head.setAttribute('opacity',out);
+  const dim=1-.68*ease(sg2(a,0,.1));rest.forEach(n=>n.style.opacity=dim);arcs.forEach(n=>n.style.opacity=dim);
+  col.forEach(n=>{const on=s>=L[0]?1:ease(clamp((hp[1]-mid(n)[1]+12)/24));n.style.opacity=lerp(dim,1,on);n.style.transform=`scale(${1+.4*on*(1-sg2(a,.45,.6))})`;n.style.background=n.style.borderColor=on>.5?'var(--light)':''});
+  let acc=L.slice(0,lead).reduce((x,y)=>x+y);rc.forEach((q,j)=>{const k=clamp((s-acc)/q.width);st[j].style.borderTopColor='transparent';for(const [z,v] of [['x1',q.left],['x2',q.left+q.width*k],['y1',q.top+.5],['y2',q.top+.5]])ln[j].setAttribute(z,v);ln[j].setAttribute('opacity',k>0?1:0);
+   for(const n of st[j].children)n.style.opacity=lerp(.1,1,ease(k));acc+=q.width+(L[lead+1+j*3]||0)+(L[lead+2+j*3]||0)});
+  if(a<1)raf=requestAnimationFrame(f);else WR.end()})}
+/* what came out the other side: the ship you just watched form leaves to the right, comes back small along the timeline,
+   and lays out the year behind it, one light for each build */
+const carry=$('#carry'),cyS=$('#cy-ship'),cyD=$('#cy-dots'),cseg=(u,a,b)=>clamp((u-a)/(b-a)),css2=u=>u*u*(3-2*u);
+function fly(D,y0,y1,sync,draw,clean,done){const rt=document.documentElement;let raf=0,t0=0;for(const n of $$('#builds .rv,#writing .rv'))n.classList.add('in');rt.classList.add('carrying');WR.on=true;
+ WR.end=()=>{cancelAnimationFrame(raf);clean();carry.setAttribute('opacity',0);WR.on=false;requestAnimationFrame(()=>rt.classList.remove('carrying'));done()};
+ raf=requestAnimationFrame(function f(ts){t0=t0||ts;const a=clamp((ts-t0)/D),e=css2(cseg(a,.16,.84));scrollTo(0,a<1?lerp(y0,y1,e):y1);sync();draw(a,e);if(a<1)raf=requestAnimationFrame(f);else WR.end()})}
+function shipIn(y0,y1,sync,done){const W=document.documentElement.clientWidth,H=innerHeight,k=Math.min(W/1440,H/900,1.9),ax=$$('#tl .ax'),mons=$$('#tl .ax>div'),dots=$$('#tl .ax i'),low=$$('#tl .ch').map(c=>[...c.querySelectorAll('h3,.nms')]),bar=$('#builds .fbar'),
+  R=n=>n.getBoundingClientRect(),cards=[...apps.children].filter(c=>{const q=R(c);return q.right>0&&q.left<W}),axR=ax.map(R),mL=mons.map(n=>R(n).left),dX=dots.map(n=>{const q=R(n);return q.left+q.width/2}),used=[...ax,...mons,...dots,...low.flat(),...cards,bar];
+ cyS.setAttribute('opacity',1);
+ fly(WR.a++?1800:2700,y0,y1,sync,(a,e)=>{const g=cseg(a,0,.36),w=g*g;WR.fx=w*W*.85;WR.fy=e*H*.6-w*H*.08;WR.burn=w;
+  const u=cseg(a,.38,.97),X=lerp(-.11,1.13,css2(u)*.55+u*.45)*W,nose=X-50*k,d0=dots[0]&&R(dots[0]),Y=d0?R(ax[0]).bottom-4.5*k:0;
+  carry.setAttribute('opacity',a>.38?1:0);cyS.setAttribute('transform',`translate(${X.toFixed(1)} ${Y.toFixed(1)}) scale(${(.34*k).toFixed(3)})`);
+  ax.forEach((n,i)=>{n.style.backgroundSize=`${clamp((nose-axR[i].left)/axR[i].width)*100}% 1px`;for(const c of low[i])c.style.opacity=css2(clamp((nose-axR[i].left-20)/(190*k)))});
+  mons.forEach((n,i)=>n.style.opacity=css2(clamp((nose-mL[i]+16*k)/(50*k))));
+  dots.forEach((n,i)=>{const d=nose-dX[i],v=clamp(d/(130*k));n.style.opacity=clamp(d/12);n.style.transform=`translateY(${(-26*k*Math.sin(Math.PI*v)*(1-v)).toFixed(1)}px) scale(${(1+1.1*(1-v)).toFixed(3)})`;n.style.background=d>0&&v<1?'var(--light)':''});
+  bar.style.opacity=css2(cseg(a,.7,.86));cards.forEach((c,i)=>{const q=1-Math.pow(1-cseg(a,.66+i*.035,.86+i*.035),3);c.style.opacity=q;c.style.transform=`translateY(${((1-q)*30*k).toFixed(1)}px)`})},
+  ()=>{WR.fx=WR.fy=WR.burn=0;for(const n of used)n.style.opacity=n.style.transform=n.style.background=n.style.backgroundSize=''},done)}
+/* the builds leave the timeline, drift up and take their places in the sky behind Writing. They are real stars there: the warp flies through them */
+function starsIn(y0,y1,sync,done){const W=document.documentElement.clientWidth,H=innerHeight,k=Math.min(W/1440,H/900,1.9),dots=$$('#tl .ax i'),R=n=>n.getBoundingClientRect(),cards=[...apps.children].filter(c=>{const q=R(c);return q.right>0&&q.left<W}),rows=$$('#writing .posts li'),
+  from=dots.map(n=>{const q=R(n);return[q.left+q.width/2,q.top+q.height/2]}),
+  words=$$('#writing :is(h2,p,b,.when)').map(n=>{const g=document.createRange();g.selectNodeContents(n);const q=g.getBoundingClientRect(),d=y1-y0;return[q.left-14,q.top-d-12,q.right+14,q.bottom-d+12]});
+ for(const q of WS)q.b=0;
+ const free=WS.map(q=>[q,...starAt(q)]).filter(([,x,y,z])=>z>.3&&z<.85&&x>W*.03&&x<W*.97&&y>H*.05&&y<H*.95&&!words.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])),pick=[];
+ while(pick.length<dots.length&&free.length){let best=0,far=-1;free.forEach((c,i)=>{const m=pick.length?Math.min(...pick.map(p=>Math.hypot(p[1]-c[1],p[2]-c[2]))):1e4-Math.hypot(c[1]-W*.75,c[2]-H*.2);if(m>far){far=m;best=i}});pick.push(free.splice(best,1)[0])}
+ WR.words=words;pick.sort((a,b)=>a[1]-b[1]);pick.forEach(p=>p[0].b=1);WR.hide=true;
+ cyS.setAttribute('opacity',0);cyD.innerHTML='';const cs=pick.map(()=>el('circle',{},cyD));if(!wOn){wOn=true;wLast=0;requestAnimationFrame(wLoop)}
+ fly(WR.b++?1700:2500,y0,y1,sync,(a,e)=>{carry.setAttribute('opacity',1);WR.sky=css2(cseg(a,.2,.9));dots.forEach(n=>n.style.opacity=0);
+  pick.forEach(([q],i)=>{const w=easeIO(cseg(a,.04+i*.012,.72+i*.014)),[x,y,z]=starAt(q),c=cs[i],f=from[i],m=Math.sin(Math.PI*w)*40*k*(i%2?1:-1);
+   c.setAttribute('cx',(lerp(f[0],x,w)+m).toFixed(1));c.setAttribute('cy',lerp(f[1]-(y1-y0)*e*(1-w),y,w).toFixed(1));c.setAttribute('r',lerp(3.6*k,starW(q,z)/2,w).toFixed(2));c.setAttribute('fill','#ffcf87');c.setAttribute('opacity',lerp(1,.78,w).toFixed(2))});
+  cards.forEach((c,i)=>{const u=css2(cseg(a,.04+i*.05,.46+i*.05));c.style.opacity=1-u;c.style.transform=`translateY(${(-60*k*u).toFixed(1)}px) scale(${(1-.1*u).toFixed(3)})`});
+  rows.forEach((n,i)=>{n.style.setProperty('--k',css2(cseg(a,.56+i*.07,.84+i*.07)));for(const c of n.children)c.style.opacity=css2(cseg(a,.62+i*.07,.84+i*.07))})},
+  ()=>{WR.hide=false;WR.sky=0;cyD.innerHTML='';for(const n of [...dots,...cards])n.style.opacity=n.style.transform='';for(const n of rows){n.style.removeProperty('--k');for(const c of n.children)c.style.opacity=''}},done)}
+/* curiosity's ray leaves the dot beside "What I learned", bends where the next page begins, and falls to the point where the lotus grows.
+   It draws the flower petal by petal. Your scroll sends it, and it finishes on its own clock. RAY.q: how far it has fallen, RAY.d: how much is drawn */
+const RAY={q:calm?1:0,d:calm?1:0},fall=$('#fall');
+function drawFall(dt){const h=innerHeight,m=vpin.getBoundingClientRect(),dot=$('.case .learn .fl');if(!dot)return;
+ if(m.top<-h*.3&&!RAY.q)RAY.q=RAY.d=1;/* arriving from below: the flower is already there */
+ const aim=clamp((1-m.top/h-.08)/.67);RAY.q=aim>RAY.q?Math.min(aim,RAY.q+dt/1.25):Math.max(aim,RAY.q-dt/.6);
+ RAY.d=RAY.q>.97?Math.min(1,RAY.d+dt/1.1):Math.max(0,RAY.d-dt/.35);
+ const al=Math.min(clamp(RAY.q*12),1-clamp(RAY.d/.55))*(innerWidth<860?.45:1);fall.setAttribute('opacity',al.toFixed(3));if(al<=0)return;
+ const b=dot.getBoundingClientRect(),v=vcan.getBoundingClientRect(),mob=v.width<860,x0=b.left+b.width/2,y0=b.top+b.height/2,x2=v.left+v.width*(mob?.5:.64),y2=v.top+v.height*(mob?.6:.48),
+  P=[[x0,y0],[lerp(x0,x2,.9),Math.max(m.top,y0+20)],[x2,y2]],L=[0,1].map(i=>Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1])),all=L[0]+L[1],at=s=>s<=L[0]?[lerp(P[0][0],P[1][0],s/L[0]),lerp(P[0][1],P[1][1],s/L[0])]:[lerp(P[1][0],P[2][0],(s-L[0])/L[1]),lerp(P[1][1],P[2][1],(s-L[0])/L[1])];
+ const s=RAY.q*all,tail=Math.max(0,s-Math.min(h*.6,all)*(1-clamp(RAY.d/.4))),A=at(tail),B=at(Math.min(all,s)),f=n=>n.map(v=>v.toFixed(1)).join(' ');
+ fall.children[1].setAttribute('d',`M${f(A)}${tail<L[0]&&s>L[0]?'L'+f(P[1]):''}L${f(B)}`);for(const c of [fall.children[2],fall.children[3]]){c.setAttribute('cx',B[0]);c.setAttribute('cy',B[1])}}
 function drawVoid(){const r=vpin.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!QW)return;
  const p=calm?1:AP.p,t=calm?0:performance.now()/1000;
  const mob=QW<860,cx=mob?QW*.5:QW*.64,cy=mob?QH*.6:QH*.48,S=Math.min(QW,QH),R=S*(mob?.075:.07),ext=Math.hypot(QW,QH)*.55;
  /* lotus blooms in the second era, then folds into the disk and its seed becomes the singularity */
  const em=clamp((p-EM)/(1-EM-.02)),sh=easeIO(clamp(em/.45)),cruise=clamp((em-.45)/.55);
- const bloom=clamp((p-(E0+ES*.3))/(ES*1.2)),fold=clamp((p-(E0+ES*2.45))/(ES*.6)),hole=easeIO(fold),fed=clamp((p-(E0+3*ES))/(EM-E0-3*ES)),glow=hole*(.5+.5*fed)*(1-sh);
+ const bloom=lerp(.45*clamp(p/E0),1,clamp((p-(E0+ES*.3))/(ES*1.2))),/* it starts to open while the paragraph is read */
+  fold=clamp((p-(E0+ES*2.45))/(ES*.6)),hole=easeIO(fold),fed=clamp((p-(E0+3*ES))/(EM-E0-3*ES)),glow=hole*(.5+.5*fed)*(1-sh);
  const cb=vcap.getBoundingClientRect(),vb=vcan.getBoundingClientRect(),capR=cb.right-vb.left+24,capB=cb.bottom-vb.top+24,rt=$('#erail').getBoundingClientRect().top-vb.top-10;
  const keep=(x,y)=>(mob?clamp((y-capB)/60):clamp((x-capR)/80))*clamp((rt-y)/30);
  const TI=-.12,ct=Math.cos(TI),st=Math.sin(TI),rotp=(ex,ey)=>[cx+ex*ct-ey*st,cy+ex*st+ey*ct];
@@ -1487,14 +1611,14 @@ function drawVoid(){const r=vpin.getBoundingClientRect();if(r.bottom<0||r.top>in
   for(let k=1;k<=8;k++){const nx=at(u-k*.022);vx.globalAlpha=al*(1-k/9)*keep(prev[0],prev[1]);vx.beginPath();vx.moveTo(prev[0],prev[1]);vx.lineTo(nx[0],nx[1]);vx.stroke();prev=nx}
   if(q.w&&u<.56)heads.push([h,q,al*(1-clamp((u-.4)/.16))*keep(h[0],h[1])])}
  /* the lotus: three rings of petals drawn in light, breathing, opening, then folding flat */
- if(fold<1){const la=1-fold;vx.lineWidth=1.2;
+ if(fold<1&&(RAY.d>0||p>E0)){const la=1-fold,dr=p>E0?1:RAY.d;vx.lineWidth=1.2;
   for(let L=2;L>=0;L--){const n=8,len=R*lerp(1.1,3.2-L*.55,easeIO(bloom))*(1+.03*Math.sin(t*.8+L)),wd=len*lerp(.22,.36,bloom),off=L*Math.PI/8+t*.04*(L%2?-1:1);
    for(let k=0;k<n;k++){const an=off+k*2*Math.PI/n,c=Math.cos(an),sn=Math.sin(an),fy=lerp(1,.2,hole),P=(x,y)=>[cx+(x*c-y*sn),cy+(x*sn+y*c)*fy];
-    const A=P(0,0),B1=P(len*.5,wd),T=P(len,0),B2=P(len*.5,-wd);vx.globalAlpha=la*(.25+.3*(1-L/3))*(.4+.6*bloom+.2);vx.strokeStyle=L?'#ffc978':'#ffe2ad';
+    const A=P(0,0),B1=P(len*.5,wd),T=P(len,0),B2=P(len*.5,-wd);vx.globalAlpha=la*(.25+.3*(1-L/3))*(.4+.6*bloom+.2);vx.strokeStyle=L?'#ffc978':'#ffe2ad';if(dr<1){const g=easeIO(clamp(dr*1.7-k/n*.5-(2-L)*.1)),W=Math.hypot(len*.5,wd)*2.3;vx.setLineDash([W*g,W*2]);if(g<=0)vx.globalAlpha=0}
     vx.beginPath();vx.moveTo(A[0],A[1]);vx.quadraticCurveTo(B1[0],B1[1],T[0],T[1]);vx.quadraticCurveTo(B2[0],B2[1],A[0],A[1]);vx.stroke();
     const V=P(len*.8,0);vx.globalAlpha*=.4;vx.beginPath();vx.moveTo(A[0],A[1]);vx.lineTo(V[0],V[1]);vx.stroke()}}
-  /* the golden seed */
-  vx.globalAlpha=la;for(let j=4;j>=1;j--){vx.fillStyle=`rgba(255,${200+j*10},${130+j*20},${.12*j/4+.05})`;vx.beginPath();vx.arc(cx,cy,R*.12*j*(1+.08*Math.sin(t*1.6)),0,6.2832);vx.fill()}}
+  vx.setLineDash([]);/* the golden seed */
+  vx.globalAlpha=la*clamp(dr*4);for(let j=4;j>=1;j--){vx.fillStyle=`rgba(255,${200+j*10},${130+j*20},${.12*j/4+.05})`;vx.beginPath();vx.arc(cx,cy,R*.12*j*(1+.08*Math.sin(t*1.6)),0,6.2832);vx.fill()}}
  /* accretion disk with clumps of light orbiting, Doppler-bright on the approaching side */
  const disk=fr=>{if(hole<=0)return;for(let i=0;i<34;i++){const rr=R*(1.4+i*.085)*lerp(.4,1,hole),ry=rr*.2,f=1-i/34,base=Math.pow(f,2)*.32*glow,om=3.2*Math.pow(1.4/(1.4+i*.085),1.5);
   vx.strokeStyle=`hsl(${Math.round(lerp(20,42,f))} 100% ${Math.round(lerp(56,92,f))}%)`;vx.lineWidth=R*.12;
@@ -1519,7 +1643,7 @@ function drawVoid(){const r=vpin.getBoundingClientRect();if(r.bottom<0||r.top>in
  disk(true);dust(true);
  /* the singularity becomes a vessel: the disk stands up into a golden ring, the hole shrinks into its core,
     and a sleek hull with gold-foil wings forms around it. An original design. */
- if(sh>0){const c2=cruise*cruise,sc=lerp(1,.66,c2)*(mob?.78:1),Cx=cx+lerp(0,QW*.1,c2),Cy=cy+lerp(0,QH*.12,c2),U=R*sc;
+ if(sh>0){const c2=cruise*cruise,sc=lerp(1,.66,c2)*(mob?.78:1),Cx=cx+lerp(0,QW*.1,c2)+WR.fx,Cy=cy+lerp(0,QH*.12,c2)+WR.fy,U=R*sc;
   const P=(x,y)=>[Cx+(x*ct-y*st)*U,Cy+(x*st+y*ct)*U];
   const path=pts=>{vx.beginPath();pts.forEach((q,k)=>{const a=P(q[0],q[1]);k?vx.lineTo(a[0],a[1]):vx.moveTo(a[0],a[1])});vx.closePath()};
   const lg=(x0,y0,x1,y1,stops)=>{const a=P(x0,y0),b=P(x1,y1),g=vx.createLinearGradient(a[0],a[1],b[0],b[1]);stops.forEach(s=>g.addColorStop(s[0],s[1]));return g};
@@ -1537,7 +1661,7 @@ function drawVoid(){const r=vpin.getBoundingClientRect();if(r.bottom<0||r.top>in
    vx.globalCompositeOperation='source-over'};
   vx.lineCap='round';vx.lineJoin='round';
   /* engine light */
-  const ea=ap(.55,1);if(ea>0){vx.globalCompositeOperation='lighter';for(let k=-1;k<=1;k++){const y=k*.17,len=1.2+cruise*2.4+.18*Math.sin(t*25+k*2),g=lg(-3.85,y,-3.85-len,y*1.5,[[0,'rgba(220,235,255,.95)'],[.2,'rgba(255,214,160,.6)'],[1,'rgba(255,160,70,0)']]);
+  const ea=ap(.55,1);if(ea>0){vx.globalCompositeOperation='lighter';for(let k=-1;k<=1;k++){const y=k*.17,len=1.2+cruise*2.4+WR.burn*3+.18*Math.sin(t*25+k*2),g=lg(-3.85,y,-3.85-len,y*1.5,[[0,'rgba(220,235,255,.95)'],[.2,'rgba(255,214,160,.6)'],[1,'rgba(255,160,70,0)']]);
    vx.strokeStyle=g;vx.globalAlpha=ea;vx.lineWidth=Math.max(1.5,.14*U);const a=P(-3.85,y),b=P(-3.85-len,y*1.5);vx.beginPath();vx.moveTo(a[0],a[1]);vx.lineTo(b[0],b[1]);vx.stroke()}vx.globalCompositeOperation='source-over'}
   band(true);
   /* gold-foil wings, swept back, made of small panels that catch the light as it moves */
@@ -1568,68 +1692,108 @@ function drawVoid(){const r=vpin.getBoundingClientRect();if(r.bottom<0||r.top>in
  for(const [h,q,al] of heads){vx.globalAlpha=al;vx.fillStyle=`rgb(${q.c})`;const fz=q.sz*Math.max(1,Math.min(innerWidth/1440,innerHeight/900,1.9));vx.font=`500 ${fz}px ${VF}`;vx.fillText(q.w,h[0],h[1]-fz)}
  vx.globalAlpha=1;
  if(calm)return;
- const n=beat(),full=!AP.on&&!AP.end,key=n+(full?'f':n===SHIPN&&AP.end?'e':'');
+ const n=beat(),full=!AP.on&&!AP.end,key=n+(full?'f':'');
  ebtn.forEach((b,i)=>{b.style.setProperty('--f',(clamp((p-TB0[i+1])/(TB0[i+2]-TB0[i+1]))*100).toFixed(1)+'%');b.classList.toggle('on',i===Math.min(n,CHAP.length)-1)});
+ {const o=clamp(p/TB0[1]),run=!n&&AP.on&&!AP.seek,k=AP.seek?0:o/.9*leadW.length;leadW.forEach((w,i)=>w.classList.toggle('lit',i<k));vhint.classList.toggle('on',run);
+  if(run){const s=Math.max(1,Math.ceil((1-o)*DUR[0])),x=`${CHAP[0].h} in ${s}`;if(vhint.textContent!==x)vhint.textContent=x}}
  if(key!==vIdx){const was=String(vIdx),op=!n,turn=vcol.classList.contains('open')!==op,a=vttl.getBoundingClientRect();vIdx=key;
-  vcol.classList.toggle('open',op);vcap.classList.toggle('full',full);vst.classList.toggle('read',full);vcap.innerHTML=beatHTML(n,full);vcap.scrollTop=0;
+  vcol.classList.toggle('open',op);vcap.classList.toggle('full',full);vst.classList.toggle('read',full||op);vcap.innerHTML=beatHTML(n,full);leadW=op&&!full?splitLead():[];vcap.scrollTop=0;
   /* the headline travels between its places as one object */
   const b=vttl.getBoundingClientRect();
   if(was!=='-2'&&(turn||Math.abs(a.top-b.top)>1))vttl.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.height/b.height})`},{transform:'none'}],{duration:turn?1100:420,easing:'cubic-bezier(0.65,0,0.2,1)'});
   const same=was[0]===key[0];/* same chapter, more or less text: the heading stays, only the text fades in */
   [...vcap.children].forEach((c,k)=>{if(!same||c.matches('.vt,.vlead'))c.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:420,delay:(turn&&!op?420:0)+(same?0:k*50),easing:'cubic-bezier(0.23,1,0.32,1)',fill:'backwards'})});STORY.on()}}
-let vOn=false;let vT=0;function vLoop(ts){if(!vOn){vT=0;return}advance(vT?Math.min(.05,(ts-vT)/1000):0);vT=ts;drawVoid();requestAnimationFrame(vLoop)}
-new IntersectionObserver(es=>es.forEach(e=>{const was=vOn;vOn=e.isIntersecting&&!calm;if(vOn&&!was)requestAnimationFrame(vLoop);if(calm)drawVoid()})).observe(vpin);
+let vOn=false;let vT=0;function vLoop(ts){if(!vOn){vT=0;return}{const dt=vT?Math.min(.05,(ts-vT)/1000):0;advance(dt);drawFall(dt)}vT=ts;drawVoid();requestAnimationFrame(vLoop)}
+new IntersectionObserver(es=>es.forEach(e=>{const was=vOn;vOn=e.isIntersecting&&!calm;if(!vOn&&!calm){fall.setAttribute('opacity',0);if(e.boundingClientRect.top>0)RAY.q=RAY.d=0}if(!vOn&&!calm)rest();if(vOn&&!was)requestAnimationFrame(vLoop);if(calm)drawVoid()})).observe(vpin);
 
-/* the loop: every medium's ray passes through one lens and focuses on a single point, which answers like an ultrasound */
+/* the loop: eight white rays pass through one lens and meet. What leaves the focus is one amber ray. It travels on alone,
+   then opens into eight threads, one per place, whose tips form the curved face of an ultrasound probe. The eight points fire together
+    and their ripples join into one wave, which is how a real probe works. The probe is made of the light, so nothing blocks it */
 const lens=$('#lens'),lx=lens.getContext('2d'),loopS=$('.loop');let LW=0,LH=0,lOn=false;
 function sizeLens(){const r=lens.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);LW=r.width;LH=r.height;lens.width=Math.round(LW*dpr);lens.height=Math.round(LH*dpr);lx.setTransform(dpr,0,0,dpr,0,0)}
 function drawLens(){if(!LW)sizeLens();const r=lens.getBoundingClientRect(),pr=calm?1:clamp((innerHeight-r.top)/(innerHeight*.75)),t=calm?0:performance.now()/1000;
- lx.clearRect(0,0,LW,LH);lx.lineCap='round';const cy=LH/2,mob=LW<600,X=LW*(mob?.42:.46),F=X+Math.min(200,LW*(mob?.26:.16)),n=8,gap=mob?10:clamp(LH*.062,9,26),h=(n-1)*gap/2+18;
+ lx.clearRect(0,0,LW,LH);lx.lineCap='round';const cy=LH/2,{mob,X,F,S}=lensAt(LW,LH),n=8,gap=mob?10:clamp(LH*.062,9,26),h=(n-1)*gap/2+18;
  /* the lens */
  lx.globalAlpha=.7*clamp(pr*3);lx.strokeStyle='#eef1f8';lx.lineWidth=1.2;lx.beginPath();lx.moveTo(X,cy-h);lx.quadraticCurveTo(X+20,cy,X,cy+h);lx.quadraticCurveTo(X-20,cy,X,cy-h);lx.stroke();
  const reach=easeIO(clamp(pr*1.4)),focus=easeIO(clamp((pr-.45)/.4));
  lx.globalCompositeOperation='lighter';
- for(let i=0;i<n;i++){const y=cy+(i-(n-1)/2)*gap,warm=i===n-1,col=warm?'255,207,135':'230,235,245',x0=Math.max(0,X-LW*.42);
-  const xa=lerp(x0,X,reach);lx.strokeStyle=`rgba(${col},${warm?.9:.45})`;lx.lineWidth=warm?1.6:1;lx.beginPath();lx.moveTo(x0,y);lx.lineTo(xa,y);lx.stroke();
+ for(let i=0;i<n;i++){const y=cy+(i-(n-1)/2)*gap,col='230,235,245',x0=Math.max(0,X-LW*.42);
+  const xa=lerp(x0,X,reach);lx.strokeStyle=`rgba(${col},.55)`;lx.lineWidth=1;lx.beginPath();lx.moveTo(x0,y);lx.lineTo(xa,y);lx.stroke();
   if(focus>0){const xb=lerp(X,F,focus),yb=lerp(y,cy,focus);lx.beginPath();lx.moveTo(X,y);lx.lineTo(xb,yb);lx.stroke()}
   /* light moving along each ray */
-  if(!calm){const ph=(t*.35+i*.13)%1,px=lerp(x0,X,ph);if(px<xa){lx.fillStyle=`rgba(${col},.9)`;lx.beginPath();lx.arc(px,y,warm?2:1.4,0,6.2832);lx.fill()}}}
- /* the focus answers: echoes spread like an ultrasound sector, and a steady pulse at its heart */
- const on=clamp((pr-.85)/.15);if(on>0){const beat=Math.pow(Math.max(0,Math.sin(t*2.4)),12);
-  lx.fillStyle='rgba(255,207,135,1)';lx.globalAlpha=on;lx.beginPath();lx.arc(F,cy,2.5+beat*2,0,6.2832);lx.fill();
-  for(let k=0;k<5;k++){const ph=((calm?k*.2:t*.4)+k/5)%1,rr=12+ph*Math.min(230,LW-F-8);lx.globalAlpha=on*(1-ph)*.6;lx.strokeStyle='#ffcf87';lx.lineWidth=1;lx.beginPath();lx.arc(F,cy,rr,-.55,.55);lx.stroke()}
-  lx.globalAlpha=on*.25;lx.strokeStyle='#eef1f8';lx.beginPath();lx.moveTo(F,cy);lx.lineTo(F+Math.cos(-.55)*240,cy+Math.sin(-.55)*240);lx.moveTo(F,cy);lx.lineTo(F+Math.cos(.55)*240,cy+Math.sin(.55)*240);lx.stroke()}
+  if(!calm){const ph=(t*.35+i*.13)%1,px=lerp(x0,X,ph);if(px<xa){lx.fillStyle=`rgba(${col},.9)`;lx.beginPath();lx.arc(px,y,1.4,0,6.2832);lx.fill()}}}
+ /* in order, on its own clock: the point pulses, one amber ray travels on, and its light opens into waves */
+ const dt=Math.min(.05,Math.max(0,t-SCAN.last)),was=SCAN.t;SCAN.last=t;SCAN.t=calm?9:clamp(SCAN.t+(focus>=1?dt:-dt*3),0,9);
+ const T=SCAN.t,on=clamp(T/.2),cross=easeIO(clamp((T-.35)/.5)),fan=easeOut(clamp((T-.8)/.5)),open=easeOut(clamp((T-1.2)/1.1)),far=Math.max(20,Math.min(230,LW-S-8));SCAN.o=open;
+ 
+ 
+  
+ if(on>0){const beat=Math.pow(Math.max(0,Math.cos(t*6.2832)),12),first=clamp(T/.6);/* one beat, one pulse, one wave, every second */
+  lx.fillStyle=lx.strokeStyle='#ffcf87';lx.globalAlpha=on;lx.beginPath();lx.arc(F,cy,2.5+(calm?0:beat*1.5),0,6.2832);lx.fill();
+  if(first<1){lx.globalAlpha=(1-first)*.8;lx.lineWidth=1.2;lx.beginPath();lx.arc(F,cy,3+first*16,0,6.2832);lx.stroke()}
+  const R=far*.34,C=S+R*.5,tips=Array.from({length:n},(_,i)=>{const a=(i/(n-1)-.5)*1.1;return[S+Math.cos(a)*R,cy+Math.sin(a)*R]}),
+    along=([ex,ey],f)=>[lerp(lerp(S,C,f),lerp(C,ex,f),f),cy+(ey-cy)*f*f],u=t%1;/* each beat: down the ray, out along the threads, and the wave leaves on the next beat */
+   if(cross>0){
+   lx.globalAlpha=.9;lx.lineWidth=1.6;lx.beginPath();lx.moveTo(F,cy);lx.lineTo(lerp(F,S,cross),cy);lx.stroke();
+   if(!calm&&(cross<1||u<.6)){lx.globalAlpha=cross<1?1:clamp((T-.85)/.4);lx.beginPath();lx.arc(lerp(F,S,cross<1?cross:u/.6),cy,2,0,6.2832);lx.fill()}}
+   if(fan>0){lx.lineWidth=1;for(const p of tips){const[qx,qy]=along(p,fan);
+    lx.globalAlpha=.5;lx.beginPath();lx.moveTo(S,cy);lx.quadraticCurveTo(lerp(S,C,fan),cy,qx,qy);lx.stroke();
+    lx.globalAlpha=1;lx.beginPath();lx.arc(qx,qy,(mob?1.3:1.8)*fan+(calm?0:beat*open*.9),0,6.2832);lx.fill();
+    if(!calm&&fan>=1&&u>=.6){const[vx,vy]=along(p,(u-.6)/.4);lx.globalAlpha=clamp((T-1.3)/.4)*.9;lx.beginPath();lx.arc(vx,vy,1.3,0,6.2832);lx.fill()}}}
+  /* each wave starts as eight small ripples, one per point, that join into a single front */
+  if(open>0){const R0=R,R1=Math.max(R0,far*open);lx.lineWidth=1;
+   for(let k=0;k<5;k++){const ph=((calm?0:t*.2)+k/5)%1,go=ph*(far-R);if(ph>open)continue;
+     if(ph<.16){lx.globalAlpha=(1-ph/.16)*.8;for(const[ex,ey]of tips){const a=Math.atan2(ey-cy,ex-S);lx.beginPath();lx.arc(ex,ey,go,a-.9,a+.9);lx.stroke()}}
+     lx.globalAlpha=(1-ph)*.7*clamp(ph/.12);lx.beginPath();lx.arc(S,cy,R+go,-.55,.55);lx.stroke()}
+   lx.globalAlpha=.25;lx.strokeStyle='#eef1f8';lx.beginPath();for(const a of [-.55,.55]){lx.moveTo(S+Math.cos(a)*R0,cy+Math.sin(a)*R0);lx.lineTo(S+Math.cos(a)*R1,cy+Math.sin(a)*R1)}lx.stroke()}}
+ if(!calm&&SCAN.t!==was&&(T<2.5||was<2.5))drawSplit();/* the seven points appear with the waves, even when the page is still */
  lx.globalCompositeOperation='source-over';lx.globalAlpha=1;
  lx.globalAlpha=1}
 function lLoop(){if(!lOn)return;drawLens();requestAnimationFrame(lLoop)}
-new IntersectionObserver(es=>es.forEach(e=>{const was=lOn;lOn=e.isIntersecting&&!calm;if(lOn&&!was)requestAnimationFrame(lLoop);if(calm)drawLens()})).observe(lens);
+new IntersectionObserver(es=>es.forEach(e=>{const was=lOn;lOn=e.isIntersecting&&!calm;if(!e.isIntersecting&&e.boundingClientRect.top>0)SCAN.t=SCAN.o=0;if(lOn&&!was)requestAnimationFrame(lLoop);if(calm)drawLens()})).observe(lens);
 addEventListener('resize',()=>{sizeLens();drawLens()});
 
-/* infinite frontier: a jump to warp. Stars stretch into streaks; space ripples like a stone skipping on water */
-const warp=$('#warp'),wx=warp.getContext('2d'),close=$('#contact');let WW=0,WH=0,WS=[],wOn=false,wLast=0,wPh=0;
-/* the heading follows the pointer on a soft spring, so you steer toward the frontier */
-const HEAD={x:0,y:0,vx:0,vy:0,tx:0,ty:0};addEventListener('pointermove',e=>{if(!wOn)return;HEAD.tx=(e.clientX/innerWidth-.5)*.5;HEAD.ty=(e.clientY/innerHeight-.5)*.4},{passive:true});
-function sizeWarp(){const r=warp.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);WW=r.width;WH=r.height;warp.width=Math.round(WW*dpr);warp.height=Math.round(WH*dpr);wx.setTransform(dpr,0,0,dpr,0,0);
- let s4=17;const R=()=>(s4=(s4*16807)%2147483647)/2147483647;WS=Array.from({length:Math.round(520*WW*WH/(1440*900))+160},()=>({x:(R()-.5)*2,y:(R()-.5)*2,z:R()*1+.02,warm:R()<.1,w:.6+R()*.9}))}
-function drawWarp(dt){const r=close.getBoundingClientRect(),s=calm?.35:clamp((innerHeight-r.top)/(innerHeight*.9)),w=s*s*(3-2*s),spd=lerp(.04,1.5,w);
- if(!calm&&dt>0){const k2=60,d2=14;HEAD.vx+=(k2*(HEAD.tx-HEAD.x)-d2*HEAD.vx)*dt;HEAD.vy+=(k2*(HEAD.ty-HEAD.y)-d2*HEAD.vy)*dt;HEAD.x+=HEAD.vx*dt;HEAD.y+=HEAD.vy*dt}
- const cx=WW/2+HEAD.x*WW*.35,cy=WH*.42+HEAD.y*WH*.35,f=Math.max(WW,WH)*.5;wx.clearRect(0,0,WW,WH);
-
- const tb=close.querySelector('.wrap').getBoundingClientRect(),wb=warp.getBoundingClientRect(),sk=WW<700?0:WW*.12,TB=[tb.left-wb.left+sk,tb.top-wb.top-20,tb.right-wb.left-sk,tb.bottom-wb.top+20];wx.lineCap='round';
- wPh+=dt*(.25+w*.9);
- for(const st of WS){if(!calm)st.z-=spd*dt*.6;if(st.z<.02){st.z+=1;}
-  const z0=st.z,z1=Math.min(1.2,st.z+spd*.06+.004),x0=cx+st.x/z0*f*.25,y0=cy+st.y/z0*f*.25,x1=cx+st.x/z1*f*.25,y1=cy+st.y/z1*f*.25;
-  if(x0<-50||x0>WW+50||y0<-50||y0>WH+50){if(!calm){st.z+=1}continue}
-  const d=Math.hypot(x0-cx,(y0-cy)*1.4)/(WW*.5),inT=x0>TB[0]&&x0<TB[2]&&y0>TB[1]&&y0<TB[3]?.18:1;wx.globalAlpha=Math.min(1,(1-z0)*1.1)*clamp(d*1.4)*.75*inT;wx.strokeStyle=st.warm?'#ffe6c2':'#e6ebf5';wx.lineWidth=st.w*(1.2-z0*.6);
-  wx.beginPath();wx.moveTo(x1,y1);wx.lineTo(x0+.01,y0);wx.stroke()}
- drawMotif(dt,TB);wx.globalAlpha=1}
+/* infinite frontier: a jump to warp. A few faint stars drift behind the end of Writing. The jump stretches them into thin streaks for
+   about a second, then they fall back to dots and the heading comes forward from the point you were flying toward */
+const warp=$('#warp'),wx=warp.getContext('2d'),close=$('#contact'),wrA=$('#writing .wrap'),wrB=close.querySelector('.wrap');let WW=0,WH=0,WS=[],wOn=false,wLast=0;
+const wseg=(t,a,b)=>clamp((t-a)/(b-a)),wss=u=>u*u*(3-2*u),wout=u=>1-Math.pow(1-u,3),IDLE=.014,JUMP={on:false,t:0,d:0},
+ wspd=t=>IDLE+(t<.25?0:1.75*Math.pow(wss(wseg(t,.25,.95)),1.6)*(1-wout(wseg(t,1.35,1.95))));
+/* at rest the point of flight follows the pointer on a soft spring, so you steer toward the frontier. The jump flies dead ahead */
+const HEAD={x:0,y:0,vx:0,vy:0,tx:0,ty:0};addEventListener('pointermove',e=>{if(!wOn)return;HEAD.tx=(e.clientX/innerWidth-.5)*.3;HEAD.ty=(e.clientY/innerHeight-.5)*.25},{passive:true});
+function sizeWarp(){const dpr=Math.min(2,devicePixelRatio||1);WW=document.documentElement.clientWidth;WH=innerHeight;warp.width=Math.round(WW*dpr);warp.height=Math.round(WH*dpr);wx.setTransform(dpr,0,0,dpr,0,0);
+ let s4=17;const R=()=>(s4=(s4*16807)%2147483647)/2147483647;WS=Array.from({length:Math.round(560*WW*WH/1296000)+170},()=>({x:(R()-.5)*2,y:(R()-.5)*2,z:R(),warm:R()<.1,w:.6+R()*.8}))}
+const starZ=q=>{let z=(q.z-JUMP.d)%1;if(z<0)z+=1;return z*.98+.02},starW=(q,z)=>(q.b?Math.max(q.w,1.1)*2.3:q.w)*(1.25-z*.6),
+ starAt=q=>{const z=starZ(q),f=Math.max(WW,WH)*.125;return[WW/2+HEAD.x*WW*.35+q.x/z*f,WH*.42+HEAD.y*WH*.35+q.y/z*f,z]};
+/* a build that drifts toward a line of text fades before it reaches it */
+const wordDim=(x,y)=>{let m=1;for(const b of WR.words)m=Math.min(m,Math.max(b[0]-x,x-b[2],b[1]-y,y-b[3])/16);return clamp(m)};
+function drawWarp(dt){const h=innerHeight,r=close.getBoundingClientRect(),J=JUMP.on,t=JUMP.t,near=clamp(1-r.top/(h*.8)),spd=J?wspd(t):IDLE;
+ JUMP.d+=spd*dt;if(!calm&&dt>0){const tx=J?0:HEAD.tx*near,ty=J?0:HEAD.ty*near;HEAD.vx+=(60*(tx-HEAD.x)-14*HEAD.vx)*dt;HEAD.vy+=(60*(ty-HEAD.y)-14*HEAD.vy)*dt;HEAD.x+=HEAD.vx*dt;HEAD.y+=HEAD.vy*dt}
+ const al=J?lerp(.55,1,wss(wseg(t,.2,.7)))*lerp(1,.8,wseg(t,1.4,2.2)):Math.max(WR.sky*.257,clamp((1.14-r.top/h)/.3)*lerp(.55,.8,near)),dA=J?1-wseg(t,.25,.6):1,dB=J?wseg(t,1.7,2.2):1,
+  bx=(e,p)=>{const q=e.getBoundingClientRect();return[q.left-p,q.top-p,q.right+p,q.bottom+p]},ba=bx(wrA,0),bb=bx(wrB,20),sk=WW<700?0:WW*.12;bb[0]+=sk;bb[2]-=sk;
+ const TB=bb,cx=WW/2+HEAD.x*WW*.35,cy=WH*.42+HEAD.y*WH*.35,f=Math.max(WW,WH)*.125,len=.0012+Math.max(0,spd-IDLE)*.118,inn=(b,x,y)=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3];
+ const wt=wrA.parentNode.getBoundingClientRect().top;wx.clearRect(0,0,WW,WH);if(al<=0)return;wx.lineCap='round';
+ for(const q of WS){if(q.b&&WR.hide)continue;const z=starZ(q),x0=cx+q.x/z*f,y0=cy+q.y/z*f,z1=z+len,x1=cx+q.x/z1*f,y1=cy+q.y/z1*f;if((x0<-60||x0>WW+60||y0<-60||y0>WH+60)&&(x1<0||x1>WW||y1<0||y1>WH))continue;
+  const d=Math.hypot(x0-cx,(y0-cy)*1.4)/(WW*.5);let a=Math.min(1,(1-z)*1.25)*clamp(d*1.4)*.8*al;if(q.b)a=.78*clamp(al*3.9)*(J?1:wordDim(x0,y0-wt));if(inn(ba,x0,y0)&&!q.b)a*=1-.8*dA;if(inn(bb,x0,y0))a*=1-.82*dB;if(a<.01)continue;
+  wx.globalAlpha=a;wx.strokeStyle=q.b?'#ffcf87':q.warm?'#ffd39a':'#e6ebf5';wx.lineWidth=starW(q,z);wx.beginPath();q.b&&!J?wx.moveTo(x0,y0):wx.moveTo(x1,y1);wx.lineTo(x0+.01,y0);wx.stroke()}
+ if(!J&&near>.95)drawMotif(dt,TB);wx.globalAlpha=1}
 /* motifs from my feed drift past at the edges, one at a time */
 const MOT=['Moon and Mars beckon','stranger than science fiction','a life like poetry','evidence over hype','own your keys','clear thinking, long horizons','keep what you were','wondering what I is','inspiration as a service'];let mT=0,mI=0,mSide=1;
 function drawMotif(dt,TB){if(calm||WW<900)return;mT+=dt;const D=5.5;if(mT>D){mT=0;mI=(mI+1)%MOT.length;mSide=-mSide}
  const u=mT/D,a=Math.sin(Math.PI*u)*.5,x=mSide>0?TB[2]+(WW-TB[2])*.5:TB[0]*.5,y=WH*(.25+.5*((mI*0.37)%1))-u*30;
  wx.globalAlpha=a;wx.fillStyle='#aeb6c6';wx.font='400 14px -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif';wx.textAlign='center';wx.fillText(MOT[mI],x,y);wx.globalAlpha=1}
 function wLoop(ts){if(!wOn)return;const dt=wLast?Math.min(.05,(ts-wLast)/1000):.016;wLast=ts;if(!(window.__ifg&&window.__ifg.G.on))drawWarp(dt);requestAnimationFrame(wLoop)}
-new IntersectionObserver(es=>es.forEach(e=>{if(calm){drawWarp(0);return}const was=wOn;wOn=e.isIntersecting;if(wOn&&!was){wLast=0;requestAnimationFrame(wLoop)}})).observe(warp);
+new IntersectionObserver(es=>es.forEach(e=>{const was=wOn;wOn=e.isIntersecting;if(calm){drawWarp(0);return}if(wOn&&!was){wLast=0;requestAnimationFrame(wLoop)}else if(!wOn)wx.clearRect(0,0,WW,WH)}),{rootMargin:'20% 0px'}).observe(close);
+if(calm)addEventListener('scroll',()=>{if(wOn)drawWarp(0)},{passive:true});
+/* the jump itself: the Writing page passes you, the pages change places behind the streaks, and the heading arrives.
+   place: moves the scroll. done: hands the controls back */
+function jump(place,done){const rt=document.documentElement,h2=close.querySelector('h2'),rest=[...wrB.children].filter(n=>n!==h2),q=wrA.getBoundingClientRect(),all=[wrA,h2,...rest];let raf=0,last=0,moved=false;
+ wrA.style.transformOrigin=`${innerWidth/2-q.left}px ${innerHeight*.42-q.top}px`;rt.classList.add('warping');JUMP.on=true;JUMP.t=0;close.dataset.jump='1';
+ const end=()=>{cancelAnimationFrame(raf);if(!JUMP.on)return;for(const n of all){n.style.transform=n.style.opacity=n.style.transformOrigin=''}JUMP.on=false;rt.classList.remove('warping');delete close.dataset.jump;done()};
+ const f=ts=>{const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;const t=JUMP.t+=dt,go=wss(wseg(t,.2,.75)),inn=wout(wseg(t,1.55,2.35)),r=wout(wseg(t,1.95,2.65));
+  wrA.style.transform=`scale(${(1+.16*go*go).toFixed(4)})`;wrA.style.opacity=(1-wss(wseg(t,.25,.68))).toFixed(3);
+  h2.style.transform=`scale(${lerp(.55,1,inn).toFixed(4)})`;h2.style.opacity=wss(wseg(t,1.55,2)).toFixed(3);for(const n of rest){n.style.opacity=r.toFixed(3);n.style.transform=`translateY(${((1-r)*14).toFixed(1)}px)`}
+  if(t>.95&&!moved){moved=true;place()}if(t>=2.7){end();return}raf=requestAnimationFrame(f)};
+ if(!wOn){wOn=true;wLast=0;requestAnimationFrame(wLoop)}raf=requestAnimationFrame(f);JUMP.end=()=>{if(!moved)moved=true;end()}}
 
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{posKnobs();layoutLin();req()});posKnobs();
 /* glass edge. Two lips of glass, top and bottom, that act only while a seam between sections crosses the window.
@@ -1638,7 +1802,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{posKnobs(
 (function(){if(calm)return;const ed=$('#edge'),fs=[$('#edge-t'),$('#edge-b')],refract=/Chrom(e|ium)\//.test(navigator.userAgent);
  let D=0,L=0,lt=0,moved=-1e9,lastY=scrollY,run=false,peak=0;if(refract)ed.classList.add('sv');
  /* where each section begins. The career path starts at its heading, not at the pinned scene */
- const SEAMS=[mission.previousElementSibling,$('.loop'),...['skills','cases','mind','builds','writing','contact'].map(i=>document.getElementById(i))];
+ const SEAMS=[mission.previousElementSibling,$('.loop'),document.getElementById('skills')];/* no glass where light itself crosses: every page after the skills has its own way in */
  /* the lip's profile: at the rim it shows what lies D further in, and that eases to nothing, with no crease, at its inner edge */
  function map(){if(!refract)return;const w=document.documentElement.clientWidth,H=Math.round(innerHeight*.24);D=H*.3;ed.style.setProperty('--lip',H+'px');
   fs.forEach((n,k)=>{const c=document.createElement('canvas'),x=(c.width=8,c.height=H,c.getContext('2d')),im=x.createImageData(8,H);
@@ -1664,7 +1828,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{posKnobs(
   /* the opening, the ray, the career path, the lens and the top of the skills chart are one run of stops, so nothing comes to rest between them */
   return[{a:ht,b:fits?st:lt,s:[{y:ht,n:'begin'},{y:ht+hs*.38,n:'the first question',D:1150},{y:ht+hs*.88,n:'the answer so far',D:1650},{y:top(gate),n:'one ray of light',D:1050},
     {y:mt,n:'my path',D:1000},{y:lt,n:'the way home',D:1050},...(fits?[{y:st,n:'where each skill began',D:1300}]:[])]},
-   {a:vt-innerHeight*.3,b:vt+near,s:[{y:vt,n:'How I learn',D:750}],story:vt,h:STORY.can(1)?innerWidth<600?'Next chapter':'Scroll for the next chapter':'Scroll to move on'}]};
+   {a:vt-innerHeight*.3,b:vt+near,s:[{y:vt,n:'How I learn',D:750}],story:vt,h:STORY.can(1)?STORY.last()?innerWidth<600?'Last chapter':'The last chapter is playing':innerWidth<600?'Next chapter':'Scroll for the next chapter':'Scroll to move on'}]};
  const zoneAt=y=>zones().find(z=>y>=z.a-2&&y<=z.b+2);
  const busy=()=>BANG.on||root.classList.contains('lock')||(window.__ifg&&window.__ifg.G.on);
  const say=t=>{if(!t||cap.textContent===t)return;const on=pace.dataset.s,a=pace.offsetWidth;cap.textContent=t;if(!on)return;const b=pace.offsetWidth;
@@ -1682,21 +1846,32 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{posKnobs(
  function catchStory(){const y=scrollY,v=top(vpin);if(!crossed||mode||touching||busy()||!STORY.can(1)||y<v+4||y>v+innerHeight*1.5)return;
   crossed=false;locked=tail=true;root.classList.add('hold');glide(v,Math.min(650,300+(y-v)*.6),'step',arrive)}
  const scrolls=(e,dir)=>{const b=e.target.closest&&e.target.closest('.vcap.full');return b&&(dir>0?b.scrollTop+b.clientHeight<b.scrollHeight-2:b.scrollTop>1)};
- document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))navT=performance.now()},true);
+ document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){navT=performance.now();if(JUMP.on)JUMP.end();if(WR.on)WR.end()}},true);
  addEventListener('keydown',e=>{if(/^(Tab|Home|End)$/.test(e.key))navT=performance.now()},true);
- function halt(){cancelAnimationFrame(raf);raf=0;mode=''}
+ function halt(){if(JUMP.on||WR.on)return;cancelAnimationFrame(raf);raf=0;mode=''}
  /* every move starts at the speed your fingers already have and lands at zero, so taking over a scroll has no kick and no stall */
- let vy=0,vAt=0,vY=scrollY;
+ let vy=0,vAt=0,vY=scrollY,arrAt=-1e9;
  function glide(y1,D,m,done){halt();mode=m;const y0=scrollY,dist=y1-y0,v=performance.now()-vAt<90&&vy*dist>0?Math.abs(vy):0,ad=Math.max(1,Math.abs(dist));
   if(m==='step'&&v*D/ad>2.8)D=Math.max(360,2.8*ad/v);const k=clamp(v*D/ad,m==='step'?1.25:1.8,2.8);let t0=0;
-  raf=requestAnimationFrame(function f(t){t0=t0||t-8;const u=clamp((t-t0)/D);scrollTo(0,u<1?y0+dist*(k*u*(1-u)*(1-u)+u*u*(3-2*u)):y1);syncFrame();if(u<1)raf=requestAnimationFrame(f);else{raf=0;mode='';vy=0;done&&done()}})}
+  raf=requestAnimationFrame(function f(t){t0=t0||t-8;const u=clamp((t-t0)/D);scrollTo(0,u<1?y0+dist*(k*u*(1-u)*(1-u)+u*u*(3-2*u)):y1);syncFrame();if(u<1)raf=requestAnimationFrame(f);else{raf=0;mode='';vy=0;arrAt=performance.now();done&&done()}})}
  /* pages that scroll freely still hand over in one move: once the next section shows, the same gesture carries it all the way in */
  const PAGES=['skills','cases','mind','builds','writing','contact'].map(i=>document.getElementById(i));
  const tops=()=>{const mx=root.scrollHeight-innerHeight;return PAGES.map(e=>Math.min(mx,e.id==='mind'?top(vpin):top(e)))};
+ /* into the last page by warp, and back out of it by a quick fade */
+ function warpIn(){if(JUMP.on)return;halt();mode='step';locked=tail=true;acc=0;pull(0);clearTimeout(idle);clearTimeout(dwell);show('');root.classList.add('hold');
+  jump(()=>{scrollTo(0,tops().at(-1));syncFrame()},()=>{mode='';vy=0;py=scrollY;release();arm()})}
+ function warpOut(to){mode='step';locked=tail=true;acc=0;clearTimeout(idle);show('');root.classList.add('hold');wrB.animate([{opacity:1},{opacity:0}],{duration:160,easing:'ease',fill:'forwards'}).onfinish=e=>{scrollTo(0,to);syncFrame();e.target.cancel();
+   wrA.animate([{opacity:0},{opacity:1}],{duration:350,easing:'ease'});mode='';vy=0;release();arm()}}
+ /* a swipe that carries the last page into view takes the same way in */
+ let tAt=-1e9;addEventListener('touchstart',()=>tAt=performance.now(),{passive:true});
+ function catchWarp(){const n=performance.now(),p=close.getBoundingClientRect().top/innerHeight;if(mode||touching||busy()||n-tAt>2500||n-navT<2500||vy<=0||p>.72||p<.12)return;warpIn()}
  function handoff(dir){const y=scrollY,h=innerHeight,T=tops(),i=T.findIndex(t=>t>y+4);if(i<1)return false;
   const n=T[i],rest=Math.max(T[i-1],n-h),to=dir>0?n:rest,out=dir>0?y-rest:n-y;/* rest: the last line of the section above sits at the bottom of the window */
   if(out<h*.05||(dir>0?n-y:y-rest)<h*.06)return false;
+  if(i===T.length-1){dir>0?warpIn():warpOut(to);return true}
   locked=tail=true;acc=0;pull(0);clearTimeout(idle);clearTimeout(dwell);show('');
+  if(i===1&&dir>0&&innerWidth>1080){halt();mode='step';root.classList.add('hold');writeIn(y,to,syncFrame,()=>{mode='';vy=0;arrAt=performance.now();release();arm()});return true}
+  if((i===3||i===4)&&dir>0&&innerWidth>900){halt();mode='step';root.classList.add('hold');(i===3?shipIn:starsIn)(y,to,syncFrame,()=>{mode='';vy=0;arrAt=performance.now();release();arm()});return true}
   glide(to,380+Math.abs(to-y)*.55,'step',()=>{if(zoneAt(to))arrive();else{release();arm()}});return true}
  function arrive(){base=scrollY;acc=0;pull(0);freeAt=performance.now()+60;pace.classList.remove('tick');void pace.offsetWidth;pace.classList.add('tick');
   /* a real tick where the browser can give one (Android). Trackpads have no web API for this. */
@@ -1714,6 +1889,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{posKnobs(
   if(mode==='step'||locked||(tail&&!fresh)){if(e.cancelable)e.preventDefault();release();if(mode==='step'||now<freeAt||!fresh)return}locked=tail=false;
   if(mode)halt();
   const y=scrollY,z=zoneAt(y);
+  /* momentum left over from the move that just landed must not start the next one */
+  if(!z&&fading&&now-arrAt<1100){if(e.cancelable)e.preventDefault();else root.classList.add('hold');release();return}
   if(!(z&&z.story&&y>z.story-4&&STORY.can(dir))&&handoff(dir)){if(e.cancelable)e.preventDefault();else root.classList.add('hold');release();return}
   if(!z){acc=0;return}
   if(dir>0&&falling(y)&&!acc){if(e.cancelable)e.preventDefault();locked=tail=true;freeAt=now+800;skip();release();return}
@@ -1734,7 +1911,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{posKnobs(
   const on=e.target.closest&&e.target.closest('button,a,[role=tab],[tabindex="0"]'),dir=/^(ArrowDown|PageDown)$/.test(e.key)||(e.key===' '&&!e.shiftKey&&!on)?1:/^(ArrowUp|PageUp)$/.test(e.key)||(e.key===' '&&e.shiftKey&&!on)?-1:0;
   if(!dir)return;if(mode==='step'){e.preventDefault();return}acc=0;if(dir>0&&falling(scrollY)){e.preventDefault();skip();return}if(inStory()&&STORY.can(dir)){e.preventDefault();if(!e.repeat)turn(dir);return}if(step(dir)||handoff(dir))e.preventDefault()});
  ['touchstart','pointerdown'].forEach(t=>addEventListener(t,()=>{halt();clearTimeout(idle);locked=false;root.classList.remove('hold')},{passive:true}));
- addEventListener('touchstart',()=>touching=true,{passive:true});['touchend','touchcancel'].forEach(t=>addEventListener(t,e=>{touching=e.touches.length>0;if(!touching){arm();catchStory()}},{passive:true}));
+ addEventListener('touchstart',()=>touching=true,{passive:true});['touchend','touchcancel'].forEach(t=>addEventListener(t,e=>{touching=e.touches.length>0;if(!touching){arm();catchStory();catchWarp()}},{passive:true}));
  /* a swipe turns a chapter too */
  let sw=null;vst.addEventListener('touchstart',e=>{sw=e.touches.length===1&&inStory(scrollY,10)?{y:e.touches[0].clientY,x:e.touches[0].clientX,d:0,own:null}:null},{passive:true});
  vst.addEventListener('touchmove',e=>{if(!sw||e.touches.length>1)return;const d=sw.y-e.touches[0].clientY,x=sw.x-e.touches[0].clientX,dir=Math.sign(d);if(!dir)return;
@@ -1750,7 +1927,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{posKnobs(
   if(z.h&&dist>innerHeight*(y<c.y?.3:.12))return;const last=z.s[z.s.length-1];if((!z.h&&y>last.y&&dist>innerHeight*.12)){show('go','Scroll to continue');return}
   glide(c.y,Math.min(700,280+dist),'settle',c.n==='begin'?()=>show(''):arrive)}
  function arm(){clearTimeout(idle);idle=setTimeout(settle,180)}
- addEventListener('scroll',()=>{const y=scrollY,v=top(vpin);if(y<v+4)crossed=false;else if(py<v+4)crossed=y-py<innerHeight*.9&&performance.now()-navT>2500;py=y;{const t=performance.now(),q=t-vAt;vy=q>90||q<=0?0:lerp(vy,(y-vY)/q,.5);vAt=t;vY=y}catchStory();if(mode||locked)return;clearTimeout(dwell);if(!acc&&pace.dataset.s)show('');arm()},{passive:true});
+ addEventListener('scroll',()=>{const y=scrollY,v=top(vpin);if(y<v+4)crossed=false;else if(py<v+4)crossed=y-py<innerHeight*.9&&performance.now()-navT>2500;py=y;{const t=performance.now(),q=t-vAt;vy=q>90||q<=0?0:lerp(vy,(y-vY)/q,.5);vAt=t;vY=y}catchStory();catchWarp();if(mode||locked)return;clearTimeout(dwell);if(!acc&&pace.dataset.s)show('');arm()},{passive:true});
  /* the fall runs only while the path fills the window. A scroll during it skips to the end; the next one moves on */
  const mctl=$('#mctl');let mVis=false,mLast=0;
  MP.face=()=>{const k=MP.on&&!MP.end?'pause':'play',t=MP.end?'Play again':VI[k][0];mctl.innerHTML=`<svg viewBox="0 0 256 256" aria-hidden="true"><path d="${VI[k][1]}"/></svg>${t}`;mcards.setAttribute('aria-live',k==='pause'?'off':'polite');
@@ -1759,7 +1936,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{posKnobs(
  function mLoop(ts){if(!mVis){mLast=0;return}const dt=mLast?Math.min(.05,(ts-mLast)/1000):0;mLast=ts;requestAnimationFrame(mLoop);
   if(MP.tw){const w=MP.tw;w.t+=dt*1000;const u=clamp(w.t/w.D),e=1-Math.pow(1-u,3);MP.p=lerp(w.p,w.p1,e);MP.at=lerp(w.a,w.a1,e);if(u>=1)MP.tw=null;drawMission();return}
   if(!MP.on||MP.end||mode||busy()||!npan.hidden||Math.abs(mission.getBoundingClientRect().top)>innerHeight*.3)return;
-  MP.p=MP.at=Math.min(N,MP.p+dt/FALL);MP.sel=Math.min(N-1,Math.floor(MP.p));if(MP.p>=N){MP.end=true;MP.face()}drawMission()}
+  MP.p=MP.at=Math.min(N,MP.p+dt/FALL[Math.min(N-1,Math.floor(MP.p))]);MP.sel=Math.min(N-1,Math.floor(MP.p));if(MP.p>=N){MP.end=true;MP.face()}drawMission()}
  MP.face();mctl.addEventListener('click',()=>{if(MP.end){MP.tw=null;MP.p=MP.at=MP.sel=0;MP.end=false;MP.on=true}else MP.on=!MP.on;MP.face();drawMission()});
  new IntersectionObserver(es=>es.forEach(e=>{const was=mVis;mVis=e.isIntersecting;if(mVis&&!was)requestAnimationFrame(mLoop)})).observe(mission);
  window.__pace={zones,get mode(){return mode}};
@@ -1775,41 +1952,58 @@ const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const egg=$('#egg'),close=$('#contact');if(!egg||!close)return;
 
-/* ---------- the hint: after a while on the last screen, the light hops, then a quiet line appears ---------- */
-/* the full stop lifts off as a ship and crosses to the right. It unfolds into an open book, a page turns, the book closes
-   and stands in portrait, then grows into a door left ajar with light inside. The book's spine is the door's hinge. Plays once. */
-const G=id=>document.getElementById('eg-'+id),dotEl=egg.querySelector('.fl');
-const io3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,seg=(t,a,b)=>clamp((t-a)/(b-a));
-let open=0,want=.8,phase=0,openRaf=0;
-function setDoor(o){const th=o*1.35,e=-15+30*Math.cos(th),d=9*Math.sin(th);
- G('leaf').setAttribute('d',`M-15 -41L${e} ${-41-d*.5}L${e} ${19+d}L-15 19Z`);G('knob').setAttribute('cx',e-3*Math.cos(th));G('knob').setAttribute('cy',-8+d*.3);
- G('spill').setAttribute('d',`M${e} 19L15 19L${15+20*o} ${19+34*o}L${e-6*o} ${19+34*o}Z`)}
-/* the book: every leaf turns on the spine at x=-15. Angle 0 lies to the right, PI lies to the left */
-const leafPt=(a,s,b,t,v)=>{const d=9*Math.sin(a)*t*t,top=-21-d*.5,bot=19+d;return`${(-15+30*s*Math.cos(a)*(.8*t*(1-t)+t*t)).toFixed(2)} ${(top+(bot-top)*v-2*t*(1-t)*b).toFixed(2)}`};
-const TS=[0,.17,.34,.5,.67,.84,1];
-const leaf=(a,s,b)=>'M'+TS.map(t=>leafPt(a,s,b,t,0)).join('L')+'L'+[...TS].reverse().map(t=>leafPt(a,s,b,t,1)).join('L')+'Z';
-const text=(a,b)=>[.2,.34,.48,.62,.76].map((v,i)=>'M'+[.2,.42,.64,i===4?.68:.88].map(t=>leafPt(a,.95,b,t,v)).join('L')).join('');
-function setBook(w,turn,shut){const b=9*(1-shut),a=Math.PI*(1-shut),inside=a>Math.PI/2,s=Math.PI*turn;
- G('book').setAttribute('transform',`translate(-15 0) scale(${Math.max(.03,w)} 1) translate(15 0)`);G('bg').setAttribute('opacity',1-.6*shut);
- G('rc').setAttribute('d',leaf(0,1+.1*shut,0));G('rp').setAttribute('d',leaf(0,.95+.12*shut,b));G('rl').setAttribute('d',text(0,b));
- G('lc').setAttribute('d',leaf(a,1,0));G('lp').setAttribute('d',inside?leaf(a,.95,b):'');G('ll').setAttribute('d',inside?text(a,b):'');
- G('sh').setAttribute('d',turn>0&&turn<1?leaf(s,.95,9):'');G('ti').setAttribute('opacity',seg(shut,.94,1))}
-const stand=k=>G('door').setAttribute('transform',`translate(0 19) scale(1 ${k}) translate(0 -19)`);
-const reachX=()=>{const em=parseFloat(getComputedStyle(egg).fontSize),r=egg.getBoundingClientRect();return Math.max(0,Math.min(em*.82,document.documentElement.clientWidth-r.right-em*.4))};
-function land(){phase=2;egg.classList.add('door');dotEl.style.opacity=0;G('ship').setAttribute('opacity',0);G('book').setAttribute('opacity',0);G('door').setAttribute('opacity',1);G('knob').setAttribute('opacity',1);stand(1);setDoor(open)}
-function swing(){cancelAnimationFrame(openRaf);(function f(){open+=(want-open)*.12;if(Math.abs(want-open)<.003)open=want;setDoor(open);if(open!==want)openRaf=requestAnimationFrame(f)})()}
-function fly(){if(phase)return;phase=1;const DX=reachX(),t0=performance.now();
- (function f(now){const t=(now-t0)/1000,m=io3(seg(t,.45,2.1)),v=Math.sin(Math.PI*seg(t,.45,2.1)),grow=io3(seg(t,0,.5)),turn=io3(seg(t,1.95,2.35)),o=io3(seg(t,6.2,7.6)),tall=io3(seg(t,5.6,6.25));
-  egg.style.transform=`translateX(${(DX*m).toFixed(2)}px)`;dotEl.style.opacity=1-grow;
-  G('ship').setAttribute('opacity',grow*(1-seg(t,2.2,2.35)));G('ship').setAttribute('transform',`translate(${-15*turn} ${-7*v}) rotate(${-5*Math.sin(2*Math.PI*seg(t,.45,2.1))}) scale(${Math.max(.03,grow*(1-turn))} ${.35+.65*grow})`);
-  G('tail').setAttribute('d',`M-19 -2L${-19-70*v} 0L-19 2Z`);
-  if(t>2.2&&t<6)setBook(io3(seg(t,2.25,2.9)),io3(seg(t,3.1,4)),io3(seg(t,4.25,5.05)));G('book').setAttribute('opacity',seg(t,2.22,2.34)*(1-seg(t,5.7,5.95)));
-  G('door').setAttribute('opacity',seg(t,5.5,5.75));G('knob').setAttribute('opacity',seg(t,5.9,6.2));stand(2/3+tall/3);open=.8*o;setDoor(open);
-  if(t<7.6)requestAnimationFrame(f);else land()})(t0)}
-if(calm){open=.8;land()}
-else{let wait=0;new IntersectionObserver(es=>es.forEach(e=>{clearTimeout(wait);if(e.intersectionRatio>.6&&!phase)wait=setTimeout(fly,1500)}),{threshold:[0,.6,.8]}).observe(close);
- for(const [ev,w] of [['pointerenter',1],['focus',1],['pointerleave',.8],['blur',.8]])egg.addEventListener(ev,()=>{want=w;if(phase===2)swing()});
- addEventListener('resize',()=>{if(phase===2){egg.style.transform='none';egg.style.transform=`translateX(${reachX()}px)`}})}
+/* ---------- the way in: the full stop becomes a ship, a book and a door ---------- */
+const G=id=>document.getElementById('eg-'+id),dotEl=egg.querySelector('.fl'),gate=$('#gate'),seg=(t,a,b)=>clamp((t-a)/(b-a)),ss=u=>u*u*(3-2*u),io3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+/* open: how far a visitor has pushed the door. ent: seconds since it was chosen. been: the game has been visited, so the door stops asking */
+let open=0,over=false,door=false,ent=-1,been=false;
+/* a spring as a function of time: speeds up, overshoots by an amount set by z, settles at 1 */
+const spr=(t,w,z)=>{if(t<=0)return 0;const d=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))},hump=u=>Math.sin(Math.PI*u)**2;
+/* one leaf, hinged at x=0. a: angle, b: paper curl, h: height, stiff: 0 paper to 1 door, m: 0 ship's wing to 1 page */
+const leafPt=(a,b,h,stiff,m,t,v)=>{const k=.8*t+.2*t*t,d=9*Math.sin(a)*lerp(t*t,k,stiff),top=19-h-d*.5,bot=19+d,X=30*Math.cos(a)*k,Y=top+(bot-top)*v-2*t*(1-t)*b,
+ sx=(a>Math.PI/2?-13:13)*Math.pow(t,1.6),sy=lerp(-26+40*Math.pow(t,.72),11+7*t,v);return`${lerp(sx,X,m).toFixed(2)} ${lerp(sy,Y,m).toFixed(2)}`};
+const TS=Array.from({length:17},(_,i)=>i/16);
+const leaf=(...p)=>'M'+TS.map(t=>leafPt(...p,t,0)).join('L')+'L'+[...TS].reverse().map(t=>leafPt(...p,t,1)).join('L')+'Z';
+const text=(a,b)=>[.28,.48,.68].map((v,i)=>'M'+[.22,.4,.56,i===2?.6:.8].map(t=>leafPt(a,b,40,0,1,t,v)).join('L')).join('');
+const set=(id,o)=>{const e=G(id);for(const k in o)e.setAttribute(k,o[k])},shade=a=>`color-mix(in oklab,var(--ink) ${(100-24*Math.abs(Math.sin(a))).toFixed(1)}%,var(--bg))`;
+const reachX=()=>{const em=parseFloat(getComputedStyle(egg).fontSize),r=egg.getBoundingClientRect();return[em,Math.max(0,Math.min(em*.82,document.documentElement.clientWidth-r.right-em*.4))]};
+/* the fidget: it nearly shuts, bumps, changes its mind, swings wide to show the light, then waits. [seconds, how far open] */
+const REST=.5,FID=[[0,REST],[.42,.05],[.6,.2],[.78,.04],[1.35,.88],[1.8,.6],[2.2,.72],[2.7,REST],[4.4,REST]],fidget=s=>{for(let i=1;i<FID.length;i++)if(s<=FID[i][0])return lerp(FID[i-1][1],FID[i][1],ss(seg(s,FID[i-1][0],FID[i][0])));return REST};
+const setDoor=v=>{if(v===door)return;door=v;egg.classList.toggle('door',v);egg.tabIndex=v?0:-1;if(v){egg.removeAttribute('aria-hidden');egg.setAttribute('aria-label','Open the door and play')}else{egg.setAttribute('aria-hidden','true');egg.removeAttribute('aria-label')}};
+
+/* the full stop is a light. A ship carries it, lands nose up, and its two wings open into the pages of a book.
+   The light sinks into the fold, a page turns, the cover shuts, the book stands up as a door, slides in beside the word, and the light comes out.
+   It is one shape all the way: nothing fades into anything else, and each move starts before the last has settled */
+function ship(t){setDoor(t>5.2);if(t<=0){egg.style.transform='';dotEl.style.opacity=1;set('all',{opacity:0});return}
+ const [em,far]=(egg.style.transform='none',reachX()),DX=lerp(far,Math.min(far,em*.18),spr(t-4.45,7,.72)),PI=Math.PI,fs=!calm&&!been&&t>7.2?(t-7.2)%4.4:0,lean=-6*hump(seg(t,4.4,5.05))+1.8*(1-open)*(hump(seg(fs,.34,.54))-hump(seg(fs,.7,.95))),grow=spr(t-.05,11,.6),u=seg(t,.4,1.8),fly=u*u*u*(u*(6*u-15)+10)-.07*hump(seg(u,0,.34)),v=hump(u),
+  rot=90*(1-spr(t-1.4,8,.62)),m=spr(t-1.62,8.5,.6),turn=ss(seg(t,2.45,3.2)),shut=spr(t-3.15,6,.68),
+  h=40+32*spr(t-4.02,10,.5)-5*hump(seg(t,3.86,4.16)),stiff=ss(seg(t,3.9,4.3)),o=t>5?Math.max(.02,lerp(REST*spr(t-5,5,.5)+fidget(fs)-REST,.9,open)+.22*ss(seg(ent,0,.5))):0,
+  a=o>0?o*1.35:PI*Math.abs(1-shut),cl=clamp(a/PI),e=30*Math.cos(a),d=9*Math.sin(a);
+ egg.style.transform=`translateX(${(DX*fly).toFixed(2)}px)`;dotEl.style.opacity=0;
+ set('all',{opacity:1,transform:`translate(0 ${(-9*v).toFixed(2)}) rotate(${(rot+lean-7*Math.sin(2*PI*u)*v).toFixed(2)})`});
+ set('body',{transform:`scale(${Math.max(.001,grow*(1-.16*v)).toFixed(4)} ${Math.max(.001,grow*(1+.24*v)).toFixed(4)})`});
+ set('tail',{d:`M-2.4 11L0 ${(11+62*v).toFixed(2)}L2.4 11Z`,opacity:clamp(1-m)});
+ set('spark',{cy:3*grow,r:Math.max(0,lerp(7,2.3,grow)*(1-ss(seg(t,1.7,2.15)))).toFixed(2)});
+ set('hinge',{transform:`translate(${(-15*shut).toFixed(2)} 0)`});
+ const ink=clamp((m-.7)/.3)*(t>2?1:seg(t,1.7,2)),b=9*clamp(2*cl-1);
+ set('right',{d:o>0?'':leaf(0,9*cl,h,stiff,m)});set('rt',{d:o>0||t<1.7||shut>.98?'':text(0,9*cl),opacity:ink});
+ set('left',{d:leaf(a,b,h,stiff,m)});G('left').style.fill=shade(a);set('lt',{d:t>1.7&&a>PI/2?text(a,b):'',opacity:ink*clamp(cl*4-2.4)});
+ set('page',{d:turn>0&&turn<1?leaf(PI*turn,9,40,0,1):''});G('page').style.fill=shade(PI*turn);
+ set('knob',{r:(1.8*Math.max(0,spr(t-4.25,12,.5))).toFixed(2),cx:26/30*e,cy:19-h*.45+d*.25});
+ set('in',{opacity:o>0?1:0,y:19-h,height:h});set('glow',{opacity:clamp(o/.8)});set('dg',{cx:15+5*o,cy:19-h/2});
+ set('spill',{d:`M${e} 19L30 19L${30+20*o} ${19+34*o}L${e-6*o} ${19+34*o}Z`})}
+/* it runs only while the last page is in view. Leaving the page puts the full stop back, so every arrival plays it from the start */
+let eT=calm?9:0,eOn=false,eGo=false,eL=0,eW=0;
+function eLoop(ts){if(!eOn){eL=0;return}const dt=eL?Math.min(.05,(ts-eL)/1000):0;eL=ts;requestAnimationFrame(eLoop);if(GAME.on)return;if(eGo&&!calm)eT+=dt;
+ const want=door&&(ent>=0||over||egg.matches(':focus-visible'))?1:0;open+=(want-open)*(1-Math.exp(-dt*9));if(eGo)ship(eT);if(ent<0)return;
+ /* through the door: it swings wide, its lit doorway grows to fill the window, and the game settles in over the light */
+ ent+=dt;if(ent<.5)return;if(calm){ent=-1;been=true;enter();return}
+ gate.hidden=false;const r=G('in').getBoundingClientRect(),k=1-io3(seg(ent,.5,1.35)),w=document.documentElement.clientWidth;gate.style.clipPath=`inset(${r.top*k}px ${(w-r.right)*k}px ${(innerHeight-r.bottom)*k}px ${r.left*k}px)`;
+ if(ent>=1.4){ent=-1;been=true;enter();setTimeout(()=>gate.hidden=true,650)}}
+egg.addEventListener('click',()=>{if(!door||ent>=0||GAME.on)return;auInit();ent=0});
+egg.addEventListener('pointerenter',e=>{over=e.pointerType==='mouse'});egg.addEventListener('pointerleave',()=>over=false);
+new IntersectionObserver(es=>es.forEach(e=>{const was=eOn;eOn=e.isIntersecting;clearTimeout(eW);if(!calm&&e.intersectionRatio<.02&&(eGo||eT>0)&&!GAME.on)eReset();if(e.intersectionRatio>.6&&!eGo)eW=setTimeout(()=>eGo=true,calm?0:close.dataset.jump?2100:1200);if(eOn&&!was)requestAnimationFrame(eLoop)}),{threshold:[0,.02,.6,.8]}).observe(close);
+
+function eReset(){eGo=false;eT=0;open=0;over=false;ent=-1;gate.hidden=true;if(document.activeElement===egg)egg.blur();ship(0)}
 
 /* ---------- sound: synthesised, soft, mutable ---------- */
 const AU={ctx:null,master:null,vol:+(localStorage.getItem('if-vol')??.5),muted:localStorage.getItem('if-mute')==='1',drone:null,air:null};
@@ -2003,11 +2197,9 @@ addEventListener('keydown',e=>{if(!GAME.on)return;e.stopPropagation();if(e.key==
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)KEYS.delete(k)});
 addEventListener('blur',()=>KEYS.clear());
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&GAME.on&&AU.ctx)AU.master.gain.value=0;else auLevel()});
-egg.addEventListener('click',enter);
+
 window.__ifg={enter,exit,G:GAME,P,OB:()=>OB};
 })();
 </script>
 </body>
 </html>
-
-</body></html>
