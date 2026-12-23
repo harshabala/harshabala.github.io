@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limitless Acceleration · Harsha Balakrishnan</title>
+<meta name="description" content="In 1942 a group of physicists asked whether their bomb could set the sky on fire. We now build things that move faster than we can think them through. What should we do with that much speed?">
+<meta property="og:title" content="Limitless Acceleration">
+<meta property="og:description" content="In 1942 a group of physicists asked whether their bomb could set the sky on fire. We now build things that move faster than we can think them through. What should we do with that much speed?">
+<meta property="og:type" content="article">
+<style>
+:root{--bg:oklch(0.13 0.012 265);--bg-2:oklch(0.17 0.012 265);--hair:oklch(0.97 0.004 265 / 0.1);--ink:oklch(0.97 0.004 265);--ink-2:oklch(0.76 0.012 265);--ink-3:oklch(0.58 0.012 265);--light:oklch(0.82 0.14 70);--ease-out:cubic-bezier(0.23,1,0.32,1)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding:clamp(48px,10vh,120px) 24px 96px}
+main{max-width:680px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--ink-3);font-size:15px;transition:color .2s ease}
+.back:hover{color:var(--ink)}
+.back svg{width:16px;height:16px;fill:currentColor}
+header{margin:48px 0 56px}
+.meta{font-size:13px;color:var(--ink-3);letter-spacing:.01em}
+h1{font-size:clamp(40px,6vw,64px);font-weight:500;letter-spacing:-0.035em;line-height:1.04;margin:16px 0 20px;text-wrap:balance}
+.dek{font-size:clamp(19px,1.8vw,22px);line-height:1.5;color:var(--ink-2)}
+article{font-size:19px;line-height:1.65;color:var(--ink-2)}
+article>*+*{margin-top:1.1em}
+article h2{font-size:26px;font-weight:500;letter-spacing:-0.02em;line-height:1.2;color:var(--ink);margin-top:2.2em}
+article h3{font-size:20px;font-weight:500;color:var(--ink);margin-top:1.8em}
+article strong{font-weight:500;color:var(--ink)}
+article a{color:var(--ink);border-bottom:1px solid var(--hair);transition:border-color .2s ease}
+article a:hover{border-color:var(--ink-2)}
+article blockquote{border-left:2px solid var(--light);padding-left:20px;color:var(--ink)}
+article ul,article ol{padding-left:1.2em}
+article li+li{margin-top:.4em}
+article code{font:15px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg-2);padding:2px 6px;border-radius:6px}
+article pre{background:var(--bg-2);padding:16px 20px;border-radius:12px;overflow:auto}
+article pre code{background:none;padding:0}
+article figure img,article figure svg{display:block;width:100%;height:auto;border-radius:12px;background:var(--bg-2)}
+article figcaption{font-size:14px;color:var(--ink-3);margin-top:10px}
+article hr{border:0;border-top:1px solid var(--hair);margin:2.4em 0}
+footer{margin-top:88px;padding-top:28px;border-top:1px solid var(--hair);color:var(--ink-3);font-size:15px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--ink-2);border-bottom:1px solid var(--hair)}
+@media(prefers-reduced-motion:no-preference){main>*{animation:up .7s var(--ease-out) both}main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+
+@media(prefers-reduced-motion:no-preference){
+header{position:relative;margin-top:88px}
+.burst{position:absolute;left:0;top:-72px;width:100%;height:64px;overflow:visible;pointer-events:none}
+.burst circle{fill:var(--ink);animation:split .42s var(--ease-out) var(--d) both,gone .5s ease 1.15s forwards}
+.burst circle.a{fill:var(--light)}
+.burst line{stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-dasharray:.35 2;animation:streak .75s cubic-bezier(.55,0,.9,.6) var(--d) both}
+@keyframes split{from{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes gone{to{opacity:0}}
+@keyframes streak{from{stroke-dashoffset:.35;opacity:0}20%{opacity:.9}to{stroke-dashoffset:-1;opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){.burst{display:none}}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+.grow{view-timeline:--grow block}
+.grow .bar{transform-box:fill-box;transform-origin:bottom;animation:bar-up linear both;animation-timeline:--grow;animation-range:entry calc(55% + var(--i)*12%) cover calc(42% + var(--i)*4%)}
+.grow .val{animation:val-up linear both;animation-timeline:--grow;animation-range:entry calc(55% + var(--i)*12%) cover calc(42% + var(--i)*4%)}
+@keyframes bar-up{from{transform:scaleY(0)}}
+@keyframes val-up{from{opacity:0;transform:translateY(var(--h))}}
+}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../writing.html"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>All writing</a>
+  <header>
+    <svg class="burst" viewBox="0 0 680 64" aria-hidden="true"><circle class="a" cx="8" cy="32.0" r="5" style="--dx:0px;--dy:0.0px;--d:0.00s"/><circle class="n" cx="64" cy="19.0" r="4" style="--dx:-56px;--dy:13.0px;--d:0.26s"/><circle class="n" cx="64" cy="45.0" r="4" style="--dx:-56px;--dy:-13.0px;--d:0.26s"/><circle class="n" cx="124" cy="11.0" r="3" style="--dx:-60px;--dy:8.0px;--d:0.52s"/><circle class="n" cx="124" cy="25.0" r="3" style="--dx:-60px;--dy:-6.0px;--d:0.52s"/><circle class="n" cx="124" cy="39.0" r="3" style="--dx:-60px;--dy:6.0px;--d:0.52s"/><circle class="n" cx="124" cy="53.0" r="3" style="--dx:-60px;--dy:-8.0px;--d:0.52s"/><circle class="n" cx="188" cy="6.1" r="2.4" style="--dx:-64px;--dy:4.9px;--d:0.78s"/><circle class="n" cx="188" cy="13.5" r="2.4" style="--dx:-64px;--dy:-2.5px;--d:0.78s"/><circle class="n" cx="188" cy="20.9" r="2.4" style="--dx:-64px;--dy:4.1px;--d:0.78s"/><circle class="n" cx="188" cy="28.3" r="2.4" style="--dx:-64px;--dy:-3.3px;--d:0.78s"/><circle class="n" cx="188" cy="35.7" r="2.4" style="--dx:-64px;--dy:3.3px;--d:0.78s"/><circle class="n" cx="188" cy="43.1" r="2.4" style="--dx:-64px;--dy:-4.1px;--d:0.78s"/><circle class="n" cx="188" cy="50.5" r="2.4" style="--dx:-64px;--dy:2.5px;--d:0.78s"/><circle class="n" cx="188" cy="57.9" r="2.4" style="--dx:-64px;--dy:-4.9px;--d:0.78s"/><line x1="188" y1="6.1" x2="672" y2="6.1" pathLength="1" style="--d:1.020s"/><line x1="188" y1="13.5" x2="672" y2="13.5" pathLength="1" style="--d:1.125s"/><line x1="188" y1="20.9" x2="672" y2="20.9" pathLength="1" style="--d:1.230s"/><line x1="188" y1="28.3" x2="672" y2="28.3" pathLength="1" style="--d:1.055s"/><line x1="188" y1="35.7" x2="672" y2="35.7" pathLength="1" style="--d:1.160s"/><line x1="188" y1="43.1" x2="672" y2="43.1" pathLength="1" style="--d:1.265s"/><line x1="188" y1="50.5" x2="672" y2="50.5" pathLength="1" style="--d:1.090s"/><line x1="188" y1="57.9" x2="672" y2="57.9" pathLength="1" style="--d:1.195s"/></svg>
+    <p class="meta"><time datetime="2026-12-23">23 December 2026</time> · 15 min read</p>
+    <h1>Limitless Acceleration</h1>
+    <p class="dek">In 1942 a group of physicists asked whether their bomb could set the sky on fire. We now build things that move faster than we can think them through. What should we do with that much speed?</p>
+  </header>
+  <article>
+<p>In the summer of 1942, a small group of physicists met in Berkeley to work out how an atomic bomb might be built. Edward Teller raised a question. The bomb would be hotter than anything people had ever made. Could that heat set fire to the nitrogen in the air?</p>
+<p>Air is mostly nitrogen. If it could burn that way, the fire would not stop. It would go around the Earth and end all life we know of. J. Robert Oppenheimer, who was leading the group, took the question seriously enough to carry it to Arthur Compton, a senior leader of the project.</p>
+<p>I keep thinking about that room. Not because the world ended. It did not. Because people stopped, mid-race, to ask whether it could.</p>
+<h2>More than one man</h2>
+<figure><img alt="Christopher Nolan holds both hands up to frame a shot beside Cillian Murphy in front of a blackboard." src="img/nolan-murphy.webp" width="1400" height="980"><figcaption>Christopher Nolan directs Cillian Murphy on the set of <em>Oppenheimer</em>. Photo: Melinda Sue Gordon / Universal Pictures.</figcaption></figure>
+<p>Christopher Nolan's <em>Oppenheimer</em>, and the book behind it, <em>American Prometheus</em> by Kai Bird and Martin J. Sherwin, follow one man. The film is how many of us met this story, and it helped me feel the weight in that room. Watch <a href="https://www.youtube.com/watch?v=3JEYCYQaDcM">Nolan discuss the film with Kai Bird and a panel of physicists</a>, including Kip Thorne and Carlo Rovelli. He deserves the attention. He led the laboratory at Los Alamos and kept brilliant, difficult people pointed at one goal.</p>
+<p>But the thinking belonged to many. Leo Szilard saw how a nuclear chain reaction could work in 1933. Enrico Fermi's team made the first controlled one in Chicago in 1942. Teller asked the question about the sky. Hans Bethe worked through why it should not happen, and Emil Konopinski took the analysis further with others. Thousands of people whose names we rarely say built the rest.</p>
+<h2>Two kinds of chain reaction</h2>
+<p>The bomb itself runs on one chain reaction. A neutron strikes a heavy nucleus, uranium-235 or plutonium. The nucleus splits. It releases energy and two or three new neutrons. Those split more nuclei, which release more neutrons. With enough material held close together, one becomes billions upon billions in less than a millionth of a second.</p>
+<p>The fear about the sky was a different thing. It was fusion, not fission. In fusion, light nuclei are forced together and give off energy. The question was whether the bomb's heat could fuse nitrogen nuclei, and whether that energy could heat the next patch of air enough to do it again.</p>
+<figure><img alt="Diagram: fission multiplies neutron by neutron. Fusion in the air could not sustain itself." src="img/chain-reactions.svg" width="560" height="545"><figcaption>Two kinds of chain reaction.</figcaption></figure>
+<p>The answer was no. The air loses heat far faster than such a reaction could make it. <a href="https://www.scientificamerican.com/blog/cross-check/bethe-teller-trinity-and-the-end-of-earth/">Bethe later said there was "no chance whatever"</a>. You may have read that Compton accepted odds of three in a million. That comes from a 1959 magazine interview, and Bethe said the writer had completely misunderstood him. Fermi was still taking joke bets on it before the first test, on 16 July 1945.</p>
+<p>What matters to me is the order of events. They had a terrible question, they did the mathematics, and then they went ahead.</p>
+<h2>Go ahead, or stop</h2>
+<p>The sky was settled. The harder question was not physics.</p>
+<p>The project began from a fear that Nazi Germany would build the bomb first. Germany surrendered in May 1945. The reason many had joined was gone, and the work did not slow down.</p>
+<figure><img alt="Timeline: Germany surrenders in May 1945 and the work on the bomb carries on until August." src="img/reason-gone.svg" width="560" height="370"><figcaption>The reason went. The work did not.</figcaption></figure>
+<p>One man you will not see in the film had already stepped away. Joseph Rotblat, a Polish physicist who came over with the British team, left Los Alamos in late 1944, once it looked as if Germany would not get there. He is the one scientist known to have walked out on grounds of conscience, and in 1995 he shared the Nobel Peace Prize for his work against nuclear weapons.</p>
+<p>The film does show what came next. Remember Szilard and his petition? In June 1945, James Franck, Szilard and other scientists in Chicago argued in <a href="https://ahf.nuclearmuseum.org/ahf/history/leo-szilards-fight-stop-bomb/">the Franck Report</a> for showing the bomb to the world before using it on people. Szilard then drafted that petition to the president. It did not reach him.</p>
+<p>A scientific panel of Oppenheimer, Fermi, Ernest Lawrence and Compton considered the demonstration. They wrote: "We see no acceptable alternative to direct military use."</p>
+<h2>The case a leader would make</h2>
+<p>Put yourself in that chair, and make their case as strongly as you can.</p>
+<p>There is a world war. Your enemies have committed atrocities on a scale that is hard to read about. Physics is not a secret; fission was discovered in Germany. Cities are already burning. British and American bombers destroyed much of Dresden in February 1945. The firebombing of Tokyo in March killed around a hundred thousand people. From April to June, Okinawa showed what taking Japan island by island would cost. If one terrible weapon ends the war this month, you may save more lives than you take. And if you refuse, someone else will decide, probably with less care than you.</p>
+<p>That is a serious argument. It is also the argument of the side that won. Japan was already badly weakened. The Soviet Union entered the war against it between the two bombs. Historians still disagree about what ended it. By the end of 1945, the bombs on Hiroshima and Nagasaki had killed something like two hundred thousand people, most of them civilians.</p>
+<p>Much of what was wrong in that war has been explained away by those who got to write about it. And each step looked reasonable from inside the step before it.</p>
+<h2>Shades, not sides</h2>
+<p>We like to think one side is evil and the other is not. I see shades. If I have to name what separated them, it is freedom. Germany had far less of it. So did Japan, where speaking against the state could put you in prison. Japan today is a much freer place to speak your mind, even with its social pressures.</p>
+<p>When <em>Oppenheimer</em> came out, there was a lot of talk about not glorifying the man who built the bomb, and about whether Japan is owed an apology. Even I would not apologise. I believe that if Japan could have built the bomb, it would have, and it would have dropped it. I also believe that a victorious Japan would not have handed America its independence back. It had already made colonies of Korea and Taiwan.</p>
+<p>America did something else. It occupied Japan until 1952, took apart its military, then kept it as an ally and helped it rebuild. American military orders during the Korean War helped pull Toyota back from near collapse. None of that weighs against the lives lost. It is a separate question, and it is still true.</p>
+<figure><img alt="Barack Obama holds an elderly man in a grey jacket who rests his head on his chest." src="img/obama-mori.webp" width="1260" height="838"><figcaption>Barack Obama embraces Shigeaki Mori in Hiroshima, 27 May 2016. Photo: Carlos Barria / Reuters.</figcaption></figure>
+<p>In May 2016 Barack Obama became the first sitting US president to visit Hiroshima. He did not apologise. At the memorial he embraced Shigeaki Mori, who survived the bomb at eight and later spent decades tracing the American prisoners it killed. Mori died in March 2026, aged 88. A state visit is made for cameras. That moment still looks like two people to me. That is the humanity I mean.</p>
+<p>On a side note, Pete Souza was Obama's chief White House photographer. <a href="https://www.focusfeatures.com/the-way-i-see-it">The Way I See It</a>, the documentary about how he took his pictures, keeps people at the heart of power. When we talk about limitless acceleration, I want us to keep them there too. Please watch it.</p>
+<h2>Technically sweet</h2>
+<p>Oppenheimer said something in 1954 that every person who builds things should read twice.</p>
+<blockquote>When you see something that is technically sweet, you go ahead and do it and you argue about what to do about it only after you have had your technical success.</blockquote>
+<p>I know that feeling, in its small and harmless form. A feature is elegant. The architecture finally clicks. You want to see it run. The question of whether it should exist, or who pays if it goes wrong, can wait until Monday.</p>
+<p>With a feature, it usually can. With some things, there is no Monday.</p>
+<h2>The cycle got shorter</h2>
+<p>A great product used to take most of a career. Zoho started in 1996 and grew for decades on its own money. Amazon started in 1994 and made its first yearly profit in 2003. UPI, India's payment system, launched in 2016, and after ten years of work by banks, apps and regulators it <a href="https://inc42.com/buzz/upi-transactions-fall-2-9-mom-to-24-72-bn-in-november/">carried 24.72 billion payments in November 2026</a>.</p>
+<p>Now look at Anthropic. It was founded in 2021 by Dario Amodei, Daniela Amodei and others who had left OpenAI. It listed on Nasdaq on 19 November 2026.</p>
+<p>Its <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm">filing with the US Securities and Exchange Commission</a> shows revenue of $41 million in 2023, $386 million in 2024 and $4.6 billion in 2025. In the first six months of 2026 it was $16.3 billion.</p>
+<figure class="grow"><svg viewBox="0 0 560 350" role="img" aria-label="Bar chart: Anthropic revenue from 41 million dollars in 2023 to 16.3 billion in the first half of 2026."><rect width="560" height="350" fill="#05070c"/><line x1="24" y1="300" x2="536" y2="300" stroke="#f4f5f84c" stroke-width="1.5"/><g style="--i:0"><rect class="bar" x="50" y="298" width="80" height="2" fill="#f4f5f84c"/><g class="val" style="--h:2px"><text x="90" y="286" font-size="21" fill="#f4f5f8" text-anchor="middle" font-weight="500">$41M</text></g><text x="90" y="332" font-size="19" fill="#9a9da6" text-anchor="middle">2023</text></g><g style="--i:1"><rect class="bar" x="177" y="294.3" width="80" height="5.7" fill="#f4f5f84c"/><g class="val" style="--h:5.7px"><text x="217" y="282.3" font-size="21" fill="#f4f5f8" text-anchor="middle" font-weight="500">$386M</text></g><text x="217" y="332" font-size="19" fill="#9a9da6" text-anchor="middle">2024</text></g><g style="--i:2"><rect class="bar" x="304" y="232.3" width="80" height="67.7" fill="#f4f5f84c"/><g class="val" style="--h:67.7px"><text x="344" y="220.3" font-size="21" fill="#f4f5f8" text-anchor="middle" font-weight="500">$4.6B</text></g><text x="344" y="332" font-size="19" fill="#9a9da6" text-anchor="middle">2025</text></g><g style="--i:3"><rect class="bar" x="431" y="60.0" width="80" height="240.0" fill="#feb354"/><g class="val" style="--h:240.0px"><text x="471" y="48.0" font-size="21" fill="#f4f5f8" text-anchor="middle" font-weight="500">$16.3B</text></g><text x="471" y="332" font-size="19" fill="#9a9da6" text-anchor="middle">H1 2026</text></g></svg><figcaption>Anthropic revenue as filed. The last bar is only six months.</figcaption></figure>
+<p>The same filing shows a net loss of $80.7 billion for those six months. That number needs care. Most of it, about $72 billion, is an accounting charge: instruments that investors held became more valuable as the company did. The loss from actually running the business was about $693 million. The bigger bet is ahead. The company has committed to <a href="https://shattered.io/anthropic-s-1-80-7b-loss-five-big-questions-ipo-2026/">hundreds of billions of dollars of computing power</a> over the coming years, much of which it cannot cancel.</p>
+<p>So the cycle is shorter, and the stakes inside each cycle are far larger.</p>
+<h2>A company that writes with code</h2>
+<p>Why did they move so fast? One answer is focus. They became very good at one thing that opens many others.</p>
+<p>Code is logic you can run. A system that writes it well can draw a picture, build a video, score a piece of music or assemble a whole application. It may not be the best at any of those. It can still attempt all of them.</p>
+<p>Focus also decides what you leave out. OpenAI put real effort into video with Sora, then <a href="https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation">announced in March 2026 that it would shut it down</a> to concentrate on business products. xAI shipped image and video generation in Grok. Anthropic built neither. Even talking to Claude came late: a <a href="https://theaiinsider.tech/2025/05/28/anthropic-launches-beta-voice-mode-for-claude-chatbot-enabling-hands-free-conversations/">voice mode arrived in May 2025</a>, well after ChatGPT had one. Those are the trade-offs. Its core users bring work that needs the sharpest analysis and logic they can check, and that is where the effort went.</p>
+<p>Then the tool turned on its own workshop. Anthropic says that as of May 2026, <a href="https://www.anthropic.com/institute/recursive-self-improvement">more than 80% of the code merged into its own codebase was written by Claude</a>, its AI model. It says its typical engineer merged about eight times as much code a day as in 2024, and it warns that counting lines probably overstates the real gain. Even with that warning, the loop is clear. The product helps build the next product.</p>
+<h2>What they say, and what others say</h2>
+<p>Dario Amodei writes long essays, which is unusual for a chief executive. In <a href="https://darioamodei.com/machines-of-loving-grace">Machines of Loving Grace</a> he hopes powerful AI could squeeze 50 to 100 years of progress in biology and medicine into 5 to 10. In <a href="https://darioamodei.com/essay/the-adolescence-of-technology">The Adolescence of Technology</a> he turns to the danger, and writes that "we are considerably closer to real danger in 2026 than we were in 2023."</p>
+<p>The company's stated mission is "the responsible development and maintenance of advanced AI for the long-term benefit of humanity." A trust of independent members elects a majority of its board over time.</p>
+<p>Some of this has been tested. In 2026 the company refused to drop its limits on mass surveillance at home and on weapons that fire without a human deciding. The Pentagon labelled it a supply chain risk. It sued, and in September an <a href="https://www.cnbc.com/2026/09/25/pentagon-anthropic-ai-risk-appeals-court.html">appeals court upheld the label</a>. Holding that line cost something.</p>
+<p>The critics have a case too. In February 2026 the company <a href="https://www.semafor.com/article/02/25/2026/anthropic-eases-ai-safety-restrictions-to-avoid-slowing-development">dropped its earlier pledge to pause</a> training if its models ran far ahead of its safety work. The reason given was that it made little sense to hold back alone while competitors raced on. It agreed to pay $1.5 billion to settle authors' claims about books used without permission. And there is the oldest objection: if you believe something is dangerous, why are you building it so fast?</p>
+<p>Then there is the part closer to me, as someone who likes to tinker. Intelligence is getting commoditised, and open-weight models, which anyone can download and run, are a big reason. In July 2026 Nvidia's Jensen Huang and many tech companies signed a letter backing them. Anthropic did not. Amodei says it <a href="https://thenextweb.com/news/anthropic-dario-amodei-open-weights-position-not-ban">never asked for a ban</a>, and calls open models without dangerous capabilities a public good. He wants chip export controls on China, action against rivals who copy a model through its answers, and safety tests for powerful models, open or closed. His argument is about the frontier. But in April the company also <a href="https://axios.com/2026/04/06/anthropic-openclaw-subscription-openai">stopped its subscriptions from working with OpenClaw</a> and other outside tools, citing demand. A company can be as thoughtful as it says and still make calls that land hard on the enthusiasts building around it.</p>
+<p>Their answer to the big objection is that it will be built anyway, so the careful should be at the front. Read that next to the case for the bomb. It is not the same situation. It is the same shape of argument, and it deserves the same hard look. I admire a lot of what they have built. I also think admiration is not a reason to stop asking.</p>
+<h2>From a board game to the body</h2>
+<p>When AlphaGo arrived, I wrote about DeepMind in my college magazine. A game of Go has more possible positions than there are atoms in the observable universe. No machine could try them all. AlphaGo found a way through anyway, by learning where to look. It saw moves that centuries of human players had not. Google DeepMind's <a href="https://www.youtube.com/watch?v=WXuK6gekU1Y">AlphaGo documentary</a> is free on YouTube, and it is worth your evening.</p>
+<p>That idea has reached the body. AlphaFold largely solved a problem biologists had worked on for fifty years: predicting a protein's shape from its sequence. Demis Hassabis and John Jumper shared the 2024 Nobel Prize in Chemistry for it. It has not explained everything about how proteins move and behave, but it changed where research can begin.</p>
+<p>Medicine is becoming personal. In October 2026, Merck and Moderna reported that a vaccine made for each patient's own tumour, given with an existing drug, <a href="https://pubmed.ncbi.nlm.nih.gov/42929716/">cut the risk of melanoma returning or of death by 42%</a> in a large trial. In Sydney, a man with no medical training used AI tools and worked with university researchers to make <a href="https://fortune.com/2026/03/15/australian-tech-entrepreneur-ai-cancer-vaccine-dog-rosie-unsw-mrna">a vaccine for his dog, Rosie</a>. Most of her tumours shrank. It is one dog, not a proof. It still tells you where this is going.</p>
+<p>People can see more of their own health, and ask better questions about it. They can imagine a version of life that is healthier, happier and more fulfilled. I want that.</p>
+<h2>Intelligence is not the whole person</h2>
+<p>I consider the good parts of my intellect a great strength. It has rewarded me, and it has helped me through hard times. But I do not think the point of humanity is that the most intelligent person is the best person.</p>
+<p>You go far because of the people you have. You go far because you notice the moment you are in.</p>
+<p>Imagine unlimited intelligence that lets you rush to any goal. You still have one life on the way there. Suppose we even solve death. Would an endless life mean as much? I don't know. I suspect part of why a day matters is that there are not endless ones.</p>
+<p><em>Machines of Loving Grace</em> says that meaning "comes mostly from human relationships and connection, not from economic labor." On this I agree with him completely.</p>
+<h2>What is the work for?</h2>
+<p>Doctors ask it. Soldiers ask it. People who give their lives to others ask it. What am I fighting for? What is my time going into?</p>
+<p>I think the answer, in the end, is love.</p>
+<p>In <em>Interstellar</em>, Dr. Brand suggests that love might reach across space and time, a little as gravity does in that story. You miss people who are gone. You can love people you have never met, knowing only a version of them. You can love without getting anything back.</p>
+<p>Every one of us has a limited set of moves. There is only so much you can reach, understand and operate, given the abilities you have. Inside that, you can be relentless about an outcome. So it is worth asking early what the outcome is. If you get there, will you enjoy it? What will it have meant for your team and your family?</p>
+<p>The best I know how to do is this. Live each moment. Think each decision through with what you know then. Hedge what you can, and reduce the harm on the downside. When you take a risk, take a calculated one, and remember who pays if you are wrong. Often it is your team, working longer to fix a problem that a better choice would have avoided. They knew there was risk. That does not make their evenings free.</p>
+<p>You may still fail. You may lose the market. You may have to start again and reinvent yourself. That is part of the deal, and it is easier to bear when you know what the work was for.</p>
+<h2>Accelerate, and choose where</h2>
+<p>I do think we need to accelerate.</p>
+<p>We sometimes talk as if we could simply stop AI. I don't think we can. Even a company that says the world should have the option to pause also says it would need the others to pause too, in a way they can check.</p>
+<p>And I am a futurist. From David Deutsch's <em>The Beginning of Infinity</em> I take the idea that there is no fixed limit to what we can come to understand. Problems can be solved if we find the right explanations. Films often play this out as a thin plot about other universes. The real version is bigger: we could solve the problems we have always said we wanted to solve, and make abundance reach everyone.</p>
+<p>A while back I went down a wormhole with this book. Brett Hall, an Australian who hosts <a href="http://www.bretthall.org/tokcast">ToKCast</a>, took it apart chapter by chapter, and it really helped me appreciate and refine my own thinking. Start with <a href="https://brettroberthall.podbean.com/e/the-beginning-of-infinity-chapter-1-commentary/">his episode on chapter one</a>, then keep going through <a href="https://brettroberthall.podbean.com/">the whole podcast</a>. And listen to him with <a href="https://nav.al/infinity">Naval Ravikant on The Beginning of Infinity</a>.</p>
+<p>I hope for a world where everyone can reach the same information, including the best argument against what they believe. Where speech is free, where we respect each other's beliefs, and where everyone's right to a good and safe life is protected. I do not pretend those fit together without effort.</p>
+<p>So the question is not only how fast. It is where we point it, and how we apply it.</p>
+<p>We could build drones that fly long distances, pick a target and kill on their own, and tell ourselves this is good because no soldier of ours is in the field. Or we could put the same intelligence into games where both sides gain. There will be people who carry more of the cost than their neighbours. The aim is that even they can see far more good than harm in what arrives, and that what Abraham Lincoln called the better angels of our nature get room to rise.</p>
+<h2>What I take to my desk</h2>
+<p>This is a large story for a person who builds products. Here is how I make it small enough to use.</p>
+<ol>
+<li><strong>Ask the sky question early.</strong> What is the worst thing this could do? Do the work to answer it before you ship, not after.</li>
+<li><strong>Notice when the reason has gone.</strong> Germany surrendered and the work carried on. Projects outlive their reasons all the time. Ask why you are still building.</li>
+<li><strong>Give the dissenter a route to the top.</strong> Szilard's petition never arrived. An objection that cannot reach the decision is not part of the decision.</li>
+<li><strong>Distrust technically sweet.</strong> Enjoy the elegance, then ask who it is for.</li>
+<li><strong>Name who pays.</strong> For every risk, write down who does the extra work, or takes the harm, if you are wrong.</li>
+<li><strong>Use speed to learn, not only to ship.</strong> If AI lets you build five versions in a day, spend some of the saved time with the people who will use one.</li>
+<li><strong>Keep a life.</strong> The team and the family are not what is left over after the goal.</li>
+</ol>
+<p>This is what science fiction taught me. The best of it is not about machines. It puts people in front of a power they have never had, and watches what they choose to love.</p>
+<p>I started with the stars and a question about how we came to be. I am still asking. I want the future to arrive quickly, and I want us to be there for it, awake and in awe of the wonders we are building with more life and more intelligence.</p>
+<h2>Sources</h2>
+<ul>
+<li>Nolan's panel with Kai Bird and physicists: <a href="https://www.youtube.com/watch?v=3JEYCYQaDcM">NBC News on YouTube</a></li>
+<li>Atmospheric ignition: <a href="https://www.scientificamerican.com/blog/cross-check/bethe-teller-trinity-and-the-end-of-earth/">Scientific American</a></li>
+<li>The Franck Report, the petition and the scientific panel: <a href="https://ahf.nuclearmuseum.org/ahf/history/leo-szilards-fight-stop-bomb/">Atomic Heritage Foundation</a></li>
+<li>Oppenheimer, "technically sweet": testimony to the US Atomic Energy Commission's security hearing, 1954</li>
+<li>UPI in November 2026: <a href="https://inc42.com/buzz/upi-transactions-fall-2-9-mom-to-24-72-bn-in-november/">Inc42</a></li>
+<li>Anthropic revenue, losses, mission and trust: <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm">Form S-1</a></li>
+<li>Listing date and compute commitments: <a href="https://shattered.io/anthropic-s-1-80-7b-loss-five-big-questions-ipo-2026/">Shattered</a></li>
+<li>Code written by Claude: <a href="https://www.anthropic.com/institute/recursive-self-improvement">Anthropic, When AI builds itself</a></li>
+<li>Essays: <a href="https://darioamodei.com/machines-of-loving-grace">Machines of Loving Grace</a> and <a href="https://darioamodei.com/essay/the-adolescence-of-technology">The Adolescence of Technology</a></li>
+<li>Pentagon dispute: <a href="https://www.cnbc.com/2026/09/25/pentagon-anthropic-ai-risk-appeals-court.html">CNBC</a></li>
+<li>The pause pledge: <a href="https://www.semafor.com/article/02/25/2026/anthropic-eases-ai-safety-restrictions-to-avoid-slowing-development">Semafor</a></li>
+<li>Obama and Shigeaki Mori: <a href="https://amview.japan.usembassy.gov/en/president-obama-in-hiroshima/">US Embassy Japan</a>, <a href="https://www.reuters.com/world/asia-pacific/shigeaki-mori-hiroshima-atomic-bomb-survivor-embraced-by-obama-dies-88-2026-03-17/">Reuters</a>, <a href="https://japannews.yomiuri.co.jp/attachment/317136/">The Japan News</a></li>
+<li>Open-weight models: <a href="https://thenextweb.com/news/anthropic-dario-amodei-open-weights-position-not-ban">The Next Web</a></li>
+<li>OpenClaw and subscriptions: <a href="https://axios.com/2026/04/06/anthropic-openclaw-subscription-openai">Axios</a></li>
+<li>Sora and voice mode: <a href="https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation">OpenAI Help Center</a>, <a href="https://theaiinsider.tech/2025/05/28/anthropic-launches-beta-voice-mode-for-claude-chatbot-enabling-hands-free-conversations/">The AI Insider</a></li>
+<li>AlphaGo documentary: <a href="https://www.youtube.com/watch?v=WXuK6gekU1Y">Google DeepMind on YouTube</a></li>
+<li>Melanoma vaccine trial: <a href="https://pubmed.ncbi.nlm.nih.gov/42929716/">PubMed</a></li>
+<li>Rosie: <a href="https://fortune.com/2026/03/15/australian-tech-entrepreneur-ai-cancer-vaccine-dog-rosie-unsw-mrna">Fortune</a></li>
+<li>Photos: Melinda Sue Gordon / Universal Pictures; Carlos Barria / Reuters</li>
+</ul>
+  </article>
+  <footer><span>Thoughts on this? <a href="mailto:harshabalakrishnan@proton.me">Email me</a> or <a href="https://x.com/harshabala">find me on X</a>.</span><a href="../index.html">Harsha Balakrishnan</a></footer>
+</main>
+</body>
+</html>

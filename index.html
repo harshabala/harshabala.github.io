@@ -832,12 +832,12 @@ html.lock{overflow:hidden}
 </section>
 
 <section class="writing" id="writing"><div class="wrap">
-  <div class="head"><h2 class="rv">Writing.</h2><p class="rv">Writing is how I find out what I actually think. And a carefully considered string of letters does something else too: it plays like music in the reader's mind. The first essays are in progress.</p></div>
+  <div class="head"><h2 class="rv">Writing.</h2><p class="rv">Writing is how I find out what I actually think. And a carefully considered string of letters does something else too: it plays like music in the reader's mind. The first two are up.</p></div>
   <ul class="posts">
     <!-- POSTS:START  the 3 newest essays, same order as writing.html. See AGENTS.md. -->
+    <li class="rv"><span class="when"><time datetime="2026-12-23">23 Dec 2026</time></span><b><a href="writing/limitless-acceleration.html">Limitless Acceleration</a></b><p>The bomb, AI, and what all this speed is for.</p></li>
+    <li class="rv"><span class="when"><time datetime="2026-12-23">23 Dec 2026</time></span><b><a href="writing/circle-of-competence.html">Circle of Competence</a></b><p>What Buffett's most boring idea means for building products and teams.</p></li>
     <li class="rv"><span class="when">Coming soon</span><b>Policy as product</b><p>Turning regulation and best practice into rules, prompts and tests that an AI feature can be held to.</p></li>
-    <li class="rv"><span class="when">Coming soon</span><b>Designing for patients who feel defeated</b><p>Why a stable day is the real goal in chronic care, and what that changes in a product.</p></li>
-    <li class="rv"><span class="when">Coming soon</span><b>What my car taught me about trustworthy AI</b><p>Read-only by design: AI recommends, a policy decides, a person approves.</p></li>
     <!-- POSTS:END -->
   </ul>
   <p class="rv wall"><a class="go" href="writing.html">All writing<svg class="ic" aria-hidden="true"><use href="#ph-arrow-right"/></svg></a></p>
@@ -1389,7 +1389,7 @@ $('#tl').addEventListener('click',e=>{const j=e.target.closest('.jump');if(!j)re
  const below=apps.getBoundingClientRect().bottom+16-innerHeight;if(below>0)scrollBy({top:below,behavior})});
 
 /* navigator: a small mycelial network. Each hypha is a section; the ones you have passed light up */
-const SECS=[['top','Start','Where the curiosity began'],['mission','My path','From school to Origin Medical'],['skills','Where skills came from','Each skill, traced to its source'],['cases','Case studies','Two real problems, start to finish'],['mind','How I learn','From books and films to AI'],['builds','Things I built','Eighteen projects, live from GitHub'],['writing','Writing','Essays, coming soon'],['contact','Contact','Infinite frontier: say hello']];
+const SECS=[['top','Start','Where the curiosity began'],['mission','My path','From school to Origin Medical'],['skills','Where skills came from','Each skill, traced to its source'],['cases','Case studies','Two real problems, start to finish'],['mind','How I learn','From books and films to AI'],['builds','Things I built','Eighteen projects, live from GitHub'],['writing','Writing','Essays on focus and speed'],['contact','Contact','Infinite frontier: say hello']];
 const navi=$('#navi'),fab=$('#fab'),npan=$('#npanel'),nol=$('#nlist'),myc=$('#myc'),glyph=$('#glyph'),ntip=$('#ntip'),ring=$('#fab .ring circle');
 /* glyph: eight curved hyphae from one spore */
 glyph.innerHTML=SECS.map((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/8,x=12+Math.cos(a)*9,y=12+Math.sin(a)*9,mx=12+Math.cos(a+.45)*5,my=12+Math.sin(a+.45)*5;
