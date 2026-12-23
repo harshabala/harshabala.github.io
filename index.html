@@ -1044,44 +1044,27 @@ function drawWords(){const r=stmt.getBoundingClientRect(),p=clamp((innerHeight*.
 
 /* hero: a long exposure of the night sky; the streaks then swirl in and become the next sentence */
 const hero=$('#top'),hst=$('.hstage'),hcopy=$('.hero .copy'),planet=$('.planet'),ask=$('.ask'),tc=$('#trails'),tx=tc.getContext('2d');
-let TS=[],TW=0,TH=0,PX=0,PY=0,PT=[],HW=[],HL=[],HLok=false,hstmt=null,HLR=[],HFONT='',HLS='0px',PL=100;
-function penAt(f){const tot=HLR.reduce((a,b)=>a+b.w,0);let d=f*tot;for(let i=0;i<HLR.length;i++){const b=HLR[i];if(d<=b.w||i===HLR.length-1){const u=clamp(d/b.w);return{i,u,x:b.x+u*b.w,y:b.base-b.h*.28+Math.sin(u*Math.PI*6)*b.h*.06}}d-=b.w}return{i:0,u:0,x:0,y:0}}
-/* maker tools, as line drawings in unit space: caliper, pencil, protractor, chisel */
-const arcP=(cx,cy,r,a0,a1,n)=>Array.from({length:n+1},(_,i)=>{const a=a0+(a1-a0)*i/n;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]});
-const TOOLS=[
- {w:1.6,h:1.06,rot:0,polys:[[[0,0],[1.6,0],[1.6,.16],[0,.16],[0,0]],[[0,.16],[.02,.9],[.1,1],[.16,.16]],[[.42,-.06],[.72,-.06],[.72,.24],[.42,.24],[.42,-.06]],[[.45,.24],[.5,1],[.58,.9],[.62,.24]],...[0,1,2,3,4,5,6,7].map(k=>[[.82+k*.1,0],[.82+k*.1,k%2?.05:.09]])]},
- {w:2.3,h:.4,rot:-.32,polys:[[[0,.2],[.42,0],[2.1,0],[2.3,.06],[2.3,.34],[2.1,.4],[.42,.4],[0,.2]],[[.42,0],[.42,.4]],[[.14,.13],[.14,.27]],[[1.95,0],[1.95,.4]],[[.42,.2],[1.95,.2]]]},
- {w:2,h:1,rot:0,polys:[arcP(1,1,1,Math.PI,2*Math.PI,48),[[0,1],[2,1]],arcP(1,1,.52,Math.PI,2*Math.PI,28),...Array.from({length:11},(_,k)=>{const a=Math.PI+k*Math.PI/10;return[[1+Math.cos(a)*.84,1+Math.sin(a)*.84],[1+Math.cos(a),1+Math.sin(a)]]}),[[1,1],[1,.9]]]},
- {w:2.4,h:.5,rot:.34,polys:[[[0,.06],[.95,.13],[.95,.37],[0,.44],[0,.06]],[[.95,.1],[1.12,.1],[1.12,.4],[.95,.4]],[[1.12,.17],[2.12,.17],[2.4,.4],[1.12,.33]],[[2.12,.17],[2.12,.33]]]}
-];
-function toolPoints(N,cx,cy,H){const gap=.55,tw=TOOLS.reduce((a,t)=>a+t.w,0)+gap*(TOOLS.length-1);let x0=cx-tw*H/2;const segs=[];
- TOOLS.forEach(t=>{const ox=x0+t.w*H/2,c=Math.cos(t.rot),sn=Math.sin(t.rot);
-  const tf=([u,v])=>{const dx=(u-t.w/2)*H,dy=(v-t.h/2)*H;return[ox+dx*c-dy*sn,cy+dx*sn+dy*c]};
-  t.polys.forEach(pl=>{for(let i=1;i<pl.length;i++){const a=tf(pl[i-1]),b=tf(pl[i]);segs.push([a,b,Math.hypot(b[0]-a[0],b[1]-a[1])])}});x0+=(t.w+gap)*H});
- const L=segs.reduce((a,g)=>a+g[2],0),out=[];let si=0,acc=0;
- for(let i=0;i<N;i++){const d=(i+.5)*L/N;while(si<segs.length-1&&acc+segs[si][2]<d){acc+=segs[si][2];si++}const g=segs[si],u=g[2]?(d-acc)/g[2]:0;out.push([lerp(g[0][0],g[1][0],u),lerp(g[0][1],g[1][1],u)])}
- return out}
+let TS=[],TW=0,TH=0,PX=0,PY=0,PT=[],HW=[],HL=[],HLok=false,hstmt=null,HLR=[],HFONT='',HLS='0px';
 const morph=!calm;
 /* the opening: everything starts from one point, flares, cools, and settles into the stars */
 /* the opening. One point breathes, then gives way. Light pours out and slows, as if the space it moves through were thickening.
    It cools from white to gold to the colour of stars, gathers for a moment into faint filaments, and settles into the sky.
    Each mote follows simple physics (an impulse and drag), so nothing moves on a script. The pointer gently bends the flow. */
 const BANG={on:!calm,t0:0,dur:5200,re:false};if(BANG.on)document.documentElement.classList.add('bang');
-function endBang(){if(!BANG.on)return;BANG.on=false;document.documentElement.classList.remove('bang');req();
+function endBang(){if(!BANG.on)return;BANG.on=false;sizeTrails();document.documentElement.classList.remove('bang');req();
  if(BANG.re){BANG.re=false;[hcopy,planet].forEach((n,i)=>n.animate([{opacity:0},{opacity:1}],{duration:900,delay:i*150,easing:'cubic-bezier(0.23,1,0.32,1)',fill:'backwards'}))}}
-let MOTE=[],WEB=[];const PTR={x:-1e4,y:-1e4};addEventListener('pointermove',e=>{if(!BANG.on)return;const r=hst.getBoundingClientRect();PTR.x=e.clientX-r.left;PTR.y=e.clientY-r.top},{passive:true});
+let MOTE=[];const PTR={x:-1e4,y:-1e4};addEventListener('pointermove',e=>{if(!BANG.on)return;const r=hst.getBoundingClientRect();PTR.x=e.clientX-r.left;PTR.y=e.clientY-r.top},{passive:true});
 function seedMotes(){let sd=7;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;const D=Math.hypot(TW,TH);
- WEB=Array.from({length:9},()=>({x:TW*(.06+r()*.88),y:TH*(.06+r()*.88)}));const ED=[];WEB.forEach((n,i)=>{const near=WEB.map((m,j)=>[j,Math.hypot(m.x-n.x,m.y-n.y)]).filter(e=>e[0]!==i).sort((x,y)=>x[1]-y[1]).slice(0,3);near.forEach(e=>{const m=WEB[e[0]],L=e[1];ED.push([n,m,(r()-.5)*L*.5])})});
  const dust=Math.round(2000*TW*TH/(1440*900))+500;MOTE=[];
  /* the stars of the sky, each thrown out toward where it will finally rest */
  TS.forEach(st=>{const tx0=PX+Math.cos(st.a)*st.r,ty0=PY+Math.sin(st.a)*st.r,ang=Math.atan2(ty0-PY,tx0-PX)+(r()-.5)*.5,dist=Math.hypot(tx0-PX,ty0-PY);
   MOTE.push({star:st,a:ang,v:dist*(1.6+r()*.9),k:1.6+r()*.8,tx:tx0,ty:ty0,ph:r()*6.28,heat:.8+r()*.2,w:st.w,al:st.al})});
  /* and the dust of the early universe, which gathers briefly and fades */
- for(let i=0;i<dust;i++){const a=r()*6.2832,v=D*(.25+Math.pow(r(),1.4)*1.1);const gs=()=>(r()+r()+r()-1.5)/1.5;let wx2,wy2;
-  if(r()<.3){const n=WEB[Math.floor(r()*WEB.length)];wx2=n.x+gs()*22;wy2=n.y+gs()*22}/* clusters where filaments meet */
-  else{const e=ED[Math.floor(r()*ED.length)],f=r(),nl=Math.hypot(e[1].x-e[0].x,e[1].y-e[0].y)+1,nx=-(e[1].y-e[0].y)/nl,ny=(e[1].x-e[0].x)/nl,bow=4*f*(1-f)*e[2],sp=gs()*(6+10*Math.sin(Math.PI*f));
-   wx2=lerp(e[0].x,e[1].x,f)+nx*(bow+sp);wy2=lerp(e[0].y,e[1].y,f)+ny*(bow+sp)}
+ for(let i=0;i<dust;i++){const a=r()*6.2832,v=D*(.25+Math.pow(r(),1.4)*1.1);
   const ts=TS[Math.floor(r()*TS.length)];MOTE.push({a,v,k:1.1+r()*1.5,ph:r()*6.28,heat:.6+r()*.4,w:.5+r()*.9,al:.3+r()*.5,wx:PX+Math.cos(ts.a)*ts.r,wy:PY+Math.sin(ts.a)*ts.r,dl:r()*.6})}}
+/* painted once: the flash only grows and fades, so each frame just scales this picture */
+const FLASH=document.createElement('canvas');{FLASH.width=FLASH.height=256;const x=FLASH.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);
+ [[0,'255,250,240',1],[.18,'255,222,170',.6],[.55,'255,160,90',.18],[1,'255,120,60',0]].forEach(([at,c,a])=>g.addColorStop(at,`rgba(${c},${a})`));x.fillStyle=g;x.fillRect(0,0,256,256)}
 const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 const heatCol=(T,warm)=>T>.75?[255,255,255]:T>.5?[255,240,214]:T>.28?[255,207,135]:T>.12?[255,170,110]:warm?[255,230,194]:[230,235,245];
 function drawBang(){if(!BANG.on)return;const now=performance.now();if(!BANG.t0)BANG.t0=now;const el=(now-BANG.t0)/1000,u=clamp((now-BANG.t0)/BANG.dur);
@@ -1092,10 +1075,8 @@ function drawBang(){if(!BANG.on)return;const now=performance.now();if(!BANG.t0)B
   const fade=1-sstep(pre,pre+.4,el);g.addColorStop(0,`rgba(255,255,255,${.95*fade})`);g.addColorStop(.25,`rgba(255,232,196,${.5*fade})`);g.addColorStop(1,'rgba(255,200,140,0)');
   tx.fillStyle=g;tx.globalAlpha=1;tx.fillRect(PX-rr*6,PY-rr*6,rr*12,rr*12)}
  /* the flash: bright, then quickly dimming, never a hard ring */
- if(t>0&&t<1.6){const f=t/1.6,a=Math.pow(1-f,2.2),rad=D*(.05+.7*Math.pow(f,.5)),g=tx.createRadialGradient(PX,PY,0,PX,PY,rad);
-  g.addColorStop(0,`rgba(255,250,240,${a})`);g.addColorStop(.18,`rgba(255,222,170,${a*.6})`);g.addColorStop(.55,`rgba(255,160,90,${a*.18})`);g.addColorStop(1,'rgba(255,120,60,0)');tx.fillStyle=g;tx.fillRect(0,0,TW,TH)}
- if(t>0){tx.globalCompositeOperation='lighter';const settle=sstep(1.9,3.6,t),webW=0;
-  const pr=PTR.x>-1e3;
+ if(t>0&&t<1.6){const f=t/1.6,rad=D*(.05+.7*Math.pow(f,.5));tx.globalAlpha=Math.pow(1-f,2.2);tx.drawImage(FLASH,PX-rad,PY-rad,rad*2,rad*2);tx.globalAlpha=1}
+ if(t>0){tx.globalCompositeOperation='lighter';const settle=sstep(1.9,3.6,t),pr=PTR.x>-1e3,batch=new Map();
   for(const q of MOTE){/* impulse and drag: r(t) = v/k (1 - e^-kt) */
    const ek=Math.exp(-q.k*t),rr=q.v/q.k*(1-ek),sw=Math.sin(q.a*3+q.ph+t*1.1)*D*.012*(1-ek),
     x0=PX+Math.cos(q.a)*rr-Math.sin(q.a)*sw,y0=PY+Math.sin(q.a)*rr+Math.cos(q.a)*sw,spd=q.v*ek;
@@ -1105,19 +1086,21 @@ function drawBang(){if(!BANG.on)return;const now=performance.now();if(!BANG.t0)B
    if(al<=.01)continue;
    if(pr){const dx=x-PTR.x,dy=y-PTR.y,d2=dx*dx+dy*dy,f2=Math.exp(-d2/(140*140))*36;if(f2>.3){const d=Math.sqrt(d2)+1;x+=dx/d*f2;y+=dy/d*f2}}
    /* a streak as long as the mote is fast, so motion blur comes from the physics */
-   const len=Math.min(80,spd*.03)*(q.star?1-settle:1-webW),c0=heatCol(T,q.star&&q.star.warm),c=q.star?c0:[lerp(c0[0],255,webW),lerp(c0[1],222,webW),lerp(c0[2],180,webW)].map(Math.round);
-   tx.globalAlpha=al;tx.strokeStyle=`rgb(${c[0]},${c[1]},${c[2]})`;tx.lineWidth=q.w*(1+T*1.4);
-   tx.beginPath();tx.moveTo(x-Math.cos(q.a)*len,y-Math.sin(q.a)*len);tx.lineTo(x+.01,y);tx.stroke()}
-  /* the filaments glow softly where the dust gathers */
+   const len=Math.min(80,spd*.03)*(q.star?1-settle:1);
+   const col=heatCol(T,q.star&&q.star.warm),ak=Math.min(12,Math.ceil(al*12)),wk=Math.round(q.w*(1+T*1.4)*4),key=col+'|'+ak+'|'+wk;
+   let g=batch.get(key);if(!g)batch.set(key,g={col,a:ak/12,w:wk/4,p:new Path2D()});
+   g.p.moveTo(x-Math.cos(q.a)*len,y-Math.sin(q.a)*len);g.p.lineTo(x+.01,y)}
+  for(const g of batch.values()){tx.globalAlpha=g.a;tx.strokeStyle=`rgb(${g.col})`;tx.lineWidth=g.w;tx.stroke(g.p)}
   tx.globalCompositeOperation='source-over'}
  tx.globalAlpha=1;if(u>=1)endBang();else requestAnimationFrame(drawBang)}
 function replayIntro(){if(calm)return;scrollTo({top:0,behavior:'auto'});HW.forEach(w=>w.style.opacity='0');hstmt&&hstmt.querySelectorAll('.hl').forEach(h=>{h.style.setProperty('--u','0%');h.classList.remove('ru')});
- hcopy.style.opacity='0';planet.style.opacity='0';ask.style.opacity='0';BANG.re=true;BANG.on=true;BANG.t0=0;document.documentElement.classList.add('bang');requestAnimationFrame(drawBang)}
+ hcopy.style.opacity='0';planet.style.opacity='0';ask.style.opacity='0';BANG.re=true;BANG.on=true;BANG.t0=0;sizeTrails();document.documentElement.classList.add('bang');requestAnimationFrame(drawBang)}
 addEventListener('wheel',endBang,{passive:true});addEventListener('touchmove',endBang,{passive:true});addEventListener('keydown',e=>{if(e.key!=='Tab'&&e.key!=='Enter'&&e.key!==' ')endBang()});
 if(morph){document.documentElement.classList.add('morph');
  hstmt=document.createElement('div');hstmt.className='hstmt wrap';hstmt.innerHTML='<p>'+stmt.innerHTML+'</p>';hst.appendChild(hstmt);
  HW=[...hstmt.querySelectorAll('.w')]}
-function seedTrails(){const r=hst.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);TW=r.width;TH=r.height;tc.width=Math.round(TW*dpr);tc.height=Math.round(TH*dpr);tx.setTransform(dpr,0,0,dpr,0,0);
+function sizeTrails(){const dpr=BANG.on?1:Math.min(2,devicePixelRatio||1);tc.width=Math.round(TW*dpr);tc.height=Math.round(TH*dpr);tx.setTransform(dpr,0,0,dpr,0,0)}
+function seedTrails(){const r=hst.getBoundingClientRect();TW=r.width;TH=r.height;sizeTrails();
  PX=TW*.5;PY=TH*.3;const R=Math.hypot(Math.max(PX,TW-PX),Math.max(PY,TH-PY));
  let s2=29;const R2=()=>(s2=(s2*16807)%2147483647)/2147483647;const n=Math.round(240*TW*TH/(1440*900))+90;
  TS=Array.from({length:n},()=>({r:8+Math.sqrt(R2())*R,a:R2()*6.2832,w:R2()<.07?1.5:.45+R2()*.75,al:.22+R2()*.68,warm:R2()<.14}));
